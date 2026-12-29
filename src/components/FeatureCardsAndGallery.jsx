@@ -1,314 +1,314 @@
-import { useState, useRef, useEffect } from 'react'
-import { motion, AnimatePresence, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const EASE = [0.22, 1, 0.36, 1]
+const TOAST_MENU_URL = 'https://www.toasttab.com/derice-iowa'
 
-const FEATURE_CARDS = [
-  {
-    eyebrow: '01 / CULINARY CRAFT',
-    title: 'Tasting Menu',
-    description:
-      'Fragrant Thai curries, wok-fired noodles, and hand-pressed Japanese sushi crafted fresh to order.',
-    cta: 'See Our Menu >',
-    href: '#menu',
-    delayTag: '0ms',
-    variant: 'blue',
-  },
-  {
-    eyebrow: '02 / DINING SERVICE',
-    title: 'Restaurant Hours',
-    description:
-      'Join us for weekday lunch and dinner service, or linger over weekend dining in Johnston.',
-    cta: 'See Hours >',
-    href: '#hours',
-    delayTag: '+40ms',
-    variant: 'white',
-  },
-  {
-    eyebrow: '03 / JOHNSTON, IOWA',
-    title: 'Our Location',
-    description:
-      '8460 Birchwood Ct, Suie#100 — easy parking, warm hospitality, and takeout ready to go.',
-    cta: 'Contact Us >',
-    href: '#contact',
-    delayTag: '+80ms',
-    variant: 'blue',
-  },
+// Exact 10-photo homepage slideshow from dericeiowa.com center card
+const CENTER_SLIDESHOW = [
+  { src: './images/derice/interior-bar-dining.jpg', alt: 'Curved bar and dining room view inside De Rice' },
+  { src: './images/derice/interior-partition.jpg', alt: 'Dining area with wooden railing looking toward the sushi bar mural' },
+  { src: './images/derice/interior-bar-counter.jpg', alt: 'Bar counter with wooden stools and backlit display' },
+  { src: './images/derice/exterior-storefront.jpg', alt: 'De Rice brick exterior storefront in Johnston, Iowa' },
+  { src: './images/derice/interior-booths.jpg', alt: 'Dining booths beneath black pendant lights' },
+  { src: './images/derice/interior-sushi-mural.jpg', alt: 'Sushi bar counter beneath the Japanese mural' },
+  { src: './images/derice/dish-orange-chicken.jpg', alt: 'Glazed orange chicken with steamed white rice' },
+  { src: './images/derice/dish-sushi-flatlay.jpg', alt: 'Sushi rolls and nigiri spread on wood and slate' },
+  { src: './images/derice/dish-salmon-sashimi.jpg', alt: 'Fresh salmon sashimi on shredded daikon' },
+  { src: './images/derice/dish-chicken-noodles.jpg', alt: 'Stir-fried noodles with chicken and vegetables' },
 ]
 
-const GALLERY_ITEMS = [
-  {
-    title: 'Charred Shrimp Pad Thai',
-    category: 'Thai Wok',
-    image: './images/gallery-pad-thai.jpg',
-    alt: 'Pad Thai with charred jumbo shrimp, crushed peanuts, and lime on dark stoneware',
-  },
-  {
-    title: 'Omakase Sashimi & Maki',
-    category: 'Sushi Bar',
-    image: './images/gallery-sushi.jpg',
-    alt: 'Assorted sashimi and maki rolls served on dark slate with wasabi and ginger',
-  },
-  {
-    title: 'Signature Red Curry & Rolls',
-    category: 'Chef Pairing',
-    image: './images/hero-3d-food.jpg',
-    alt: 'Steaming Thai red curry paired with salmon nigiri and dragon roll',
-  },
-  {
-    title: 'Swirled Iced Thai Tea',
-    category: 'Beverages',
-    image: './images/story-thai-tea.jpg',
-    alt: 'Tall crystal glass of iced Thai tea with swirling condensed milk',
-  },
-  {
-    title: 'Aromatic Thai Red Curry',
-    category: 'Signature Curry',
-    image: './images/gallery-curry-alt.jpg',
-    alt: 'Rich Thai red curry garnished with fresh herbs and chili',
-  },
-  {
-    title: 'House Special Dragon Roll',
-    category: 'Sushi Bar',
-    image: './images/gallery-sushi.jpg',
-    alt: 'Freshly sliced dragon roll and nigiri assortment on slate',
-  },
-  {
-    title: 'Wok-Fired Tamarind Noodles',
-    category: 'Thai Wok',
-    image: './images/gallery-pad-thai.jpg',
-    alt: 'Wok-fired rice noodles tossed with tamarind glaze and peanuts',
-  },
-  {
-    title: 'Strong Brewed Thai Coffee',
-    category: 'Beverages',
-    image: './images/story-thai-tea.jpg',
-    alt: 'House-brewed Thai beverage layered over crystal-clear ice',
-  },
-  {
-    title: 'Basil & Chili Curry Bowl',
-    category: 'Signature Curry',
-    image: './images/hero-3d-food.jpg',
-    alt: 'Ceramic bowl of aromatic Thai curry with basil leaves',
-  },
-  {
-    title: 'Evening Omakase Selection',
-    category: 'Sushi Bar',
-    image: './images/gallery-curry-alt.jpg',
-    alt: 'Curated dinner pairing from the Thai kitchen and sushi bar',
-  },
+// Complete collection of every unique restaurant photograph from dericeiowa.com & /our-gallery
+const GALLERY_PHOTOS = [
+  { src: './images/derice/hero-sushi.jpg', title: 'Assorted Nigiri Platter', category: 'Sushi & Sashimi' },
+  { src: './images/derice/hero-curry.jpg', title: 'Thai Red Curry', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-hero-green-curry.jpg', title: 'Thai Green Curry', category: 'Thai Cuisine' },
+  { src: './images/derice/story-sushi.jpg', title: 'Nigiri & Gunkan on Slate', category: 'Sushi & Sashimi' },
+  { src: './images/derice/card-pad-thai.jpg', title: 'Shrimp Pad Thai', category: 'Thai Cuisine' },
+  { src: './images/derice/dish-orange-chicken.jpg', title: 'Glazed Orange Chicken', category: 'Thai Cuisine' },
+  { src: './images/derice/dish-sushi-flatlay.jpg', title: 'Chef Sushi & Roll Spread', category: 'Sushi & Sashimi' },
+  { src: './images/derice/dish-salmon-sashimi.jpg', title: 'Fresh Salmon Sashimi', category: 'Sushi & Sashimi' },
+  { src: './images/derice/dish-chicken-noodles.jpg', title: 'Stir-Fried Chicken Noodles', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-green-curry-bowl.jpg', title: 'Green Curry with Thai Basil', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-sushi-platter.jpg', title: 'Mixed Sushi & Maki Platter', category: 'Sushi & Sashimi' },
+  { src: './images/derice/gallery-nigiri-trio.jpg', title: 'Nigiri Trio', category: 'Sushi & Sashimi' },
+  { src: './images/derice/gallery-pad-see-ew.jpg', title: 'Pad See Ew', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-curry-puffs.jpg', title: 'Crispy Curry Puffs', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-tom-kha.jpg', title: 'Tom Kha Kai', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-fried-rice.jpg', title: 'Thai Fried Rice', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-sushi-teapot.jpg', title: 'Sushi Board & Tea Service', category: 'Sushi & Sashimi' },
+  { src: './images/derice/gallery-panang-curry.jpg', title: 'Panang Curry', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-salmon-roll.jpg', title: 'Salmon & Cream Cheese Roll', category: 'Sushi & Sashimi' },
+  { src: './images/derice/gallery-green-curry-slate.jpg', title: 'Green Curry on Slate', category: 'Thai Cuisine' },
+  { src: './images/derice/gallery-salmon-bowls.jpg', title: 'Salmon Sashimi Bowls', category: 'Sushi & Sashimi' },
+  { src: './images/derice/gallery-pad-thai-closeup.jpg', title: 'Specialty Roll with Ikura', category: 'Sushi & Sashimi' },
+  { src: './images/derice/card-location-plate.jpg', title: 'Table Setting & Lime', category: 'Interior' },
+  { src: './images/derice/interior-bar-dining.jpg', title: 'Dining Room & Bar', category: 'Interior' },
+  { src: './images/derice/interior-partition.jpg', title: 'Main Dining Area', category: 'Interior' },
+  { src: './images/derice/interior-bar-counter.jpg', title: 'Curved Bar Counter', category: 'Interior' },
+  { src: './images/derice/interior-booths.jpg', title: 'Booth Seating', category: 'Interior' },
+  { src: './images/derice/interior-sushi-mural.jpg', title: 'Sushi Bar & Mural', category: 'Interior' },
+  { src: './images/derice/exterior-storefront.jpg', title: 'Johnston Storefront', category: 'Interior' },
 ]
+
+const CATEGORIES = ['All', 'Thai Cuisine', 'Sushi & Sashimi', 'Interior']
 
 export default function FeatureCardsAndGallery() {
-  const galleryRef = useRef(null)
-  const [selectedIndex, setSelectedIndex] = useState(null)
   const shouldReduceMotion = useReducedMotion()
+  const [slideIdx, setSlideIdx] = useState(0)
+  const [category, setCategory] = useState('All')
+  const [lightboxIdx, setLightboxIdx] = useState(null)
 
-  const { scrollYProgress } = useScroll({
-    target: galleryRef,
-    offset: ['start end', 'end start'],
-  })
+  const filteredPhotos =
+    category === 'All'
+      ? GALLERY_PHOTOS
+      : GALLERY_PHOTOS.filter((p) => p.category === category)
 
-  // Smooth horizontal momentum scrubbing linked to vertical scroll
-  const trackX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    shouldReduceMotion ? ['0%', '0%'] : ['2%', '-18%']
-  )
+  // Gentle auto-advance on the center card 10-photo slideshow
+  useEffect(() => {
+    if (shouldReduceMotion) return
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % CENTER_SLIDESHOW.length)
+    }, 4200)
+    return () => clearInterval(timer)
+  }, [shouldReduceMotion])
 
+  // Keyboard navigation in lightbox
   useEffect(() => {
     function handleKeyDown(e) {
-      if (selectedIndex === null) return
-      if (e.key === 'Escape') setSelectedIndex(null)
+      if (lightboxIdx === null) return
+      if (e.key === 'Escape') setLightboxIdx(null)
       if (e.key === 'ArrowRight') {
-        setSelectedIndex((prev) => (prev + 1) % GALLERY_ITEMS.length)
+        setLightboxIdx((prev) => (prev + 1) % filteredPhotos.length)
       }
       if (e.key === 'ArrowLeft') {
-        setSelectedIndex(
-          (prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
-        )
+        setLightboxIdx((prev) => (prev - 1 + filteredPhotos.length) % filteredPhotos.length)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [selectedIndex])
+  }, [lightboxIdx, filteredPhotos.length])
 
   return (
     <>
-      {/* Quick Feature Cards Row (#1B75BC / #FFFFFF / #1B75BC) */}
+      {/* 3-Card Feature Row matching dericeiowa.com exact sequence (#1B75BC / #FFFFFF / #1B75BC) */}
       <section
         id="menu"
-        className="w-full border-t border-[#2C2A25] bg-[#121210] px-6 py-12 lg:px-16 lg:pb-20"
+        className="w-full px-6 py-20 lg:px-16 lg:py-24"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url("./images/derice/bg-spices.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
       >
-        <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-6 md:grid-cols-3">
-          {FEATURE_CARDS.map((card, idx) => {
-            const isBlue = card.variant === 'blue'
-            return (
-              <motion.a
-                key={card.title}
-                href={card.href}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{
-                  duration: 0.55,
-                  delay: shouldReduceMotion ? 0 : idx * 0.04,
-                  ease: EASE,
-                }}
-                whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-                whileTap={{ scale: 0.98 }}
-                className={`group flex flex-col justify-between gap-8 rounded-[4px] border border-[#8892A1] p-9 shadow-[0_14px_32px_rgba(0,0,0,0.45)] transition-colors duration-200 ${
-                  isBlue
-                    ? 'bg-[#1B75BC] text-white'
-                    : 'bg-white text-black'
-                }`}
-              >
-                <div className="flex flex-col gap-3">
-                  <span
-                    className={`text-[11px] font-medium tracking-[0.2em] ${
-                      isBlue ? 'text-[#F9D371]' : 'text-[#1B75BC]'
-                    }`}
-                  >
-                    {card.eyebrow}
-                  </span>
-                  <h3 className="font-display text-[34px] leading-[1.12] font-medium tracking-[-0.01em]">
-                    {card.title}
-                  </h3>
-                  <p
-                    className={`text-[15px] leading-[24px] ${
-                      isBlue ? 'text-[#E6F0F9]' : 'text-[#484D56]'
-                    }`}
-                  >
-                    {card.description}
-                  </p>
-                </div>
+        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-7 md:grid-cols-3">
+          {/* Card 1: Tasting Menu (#1B75BC top + Pad Thai photo bottom) */}
+          <motion.a
+            href={TOAST_MENU_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+          >
+            <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
+              <h3 className="font-display text-[40px] leading-[1.08] font-medium">
+                Tasting
+                <br />
+                Menu
+              </h3>
+              <div className="my-5 h-[2px] w-14 border-y border-white/80" />
+              <span className="text-[14px] font-medium tracking-[0.06em] transition-transform duration-200 group-hover:translate-x-1">
+                See Our Menu &gt;
+              </span>
+            </div>
+            <div className="aspect-[3/2] w-full overflow-hidden bg-black">
+              <img
+                src="./images/derice/card-pad-thai.jpg"
+                alt="Shrimp Pad Thai with bean sprouts and lime wedges"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </motion.a>
 
-                <div
-                  className={`flex items-center justify-between border-t pt-5 ${
-                    isBlue ? 'border-[#92BADC]' : 'border-[#D5DCE2]'
-                  }`}
-                >
-                  <span
-                    className={`text-[13px] font-semibold tracking-[0.1em] transition-transform duration-200 group-hover:translate-x-1 ${
-                      isBlue ? 'text-white' : 'text-[#1B75BC]'
-                    }`}
-                  >
-                    {card.cta}
-                  </span>
-                  <span
-                    className={`text-[11px] ${
-                      isBlue ? 'text-[#D6E8F7]' : 'text-[#484D56]'
-                    }`}
-                  >
-                    {card.delayTag}
-                  </span>
-                </div>
-              </motion.a>
-            )
-          })}
+          {/* Card 2: Embedded 10-photo slideshow top + Restaurant Hours (#FFFFFF bottom) */}
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.04, ease: EASE }}
+            className="flex flex-col overflow-hidden rounded-[2px] border border-[#D5DCE2] bg-white shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+          >
+            <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#121210]">
+              <AnimatePresence mode="sync">
+                <motion.img
+                  key={CENTER_SLIDESHOW[slideIdx].src}
+                  src={CENTER_SLIDESHOW[slideIdx].src}
+                  alt={CENTER_SLIDESHOW[slideIdx].alt}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.55, ease: EASE }}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </AnimatePresence>
+              <button
+                type="button"
+                onClick={() =>
+                  setSlideIdx((prev) => (prev - 1 + CENTER_SLIDESHOW.length) % CENTER_SLIDESHOW.length)
+                }
+                aria-label="Previous restaurant photo"
+                className="absolute left-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white hover:bg-black/70 cursor-pointer"
+              >
+                <ChevronLeft size={16} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setSlideIdx((prev) => (prev + 1) % CENTER_SLIDESHOW.length)}
+                aria-label="Next restaurant photo"
+                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white hover:bg-black/70 cursor-pointer"
+              >
+                <ChevronRight size={16} />
+              </button>
+            </div>
+
+            <a
+              href="#hours"
+              className="group flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-[#484D56]"
+            >
+              <h3 className="font-display text-[40px] leading-[1.08] font-medium text-black">
+                Restaurant
+                <br />
+                Hours
+              </h3>
+              <div className="my-5 h-[2px] w-14 border-y border-[#484D56]/60" />
+              <span className="text-[14px] font-medium tracking-[0.06em] text-[#1B75BC] transition-transform duration-200 group-hover:translate-x-1">
+                See Hours &gt;
+              </span>
+            </a>
+          </motion.div>
+
+          {/* Card 3: Our Location (#1B75BC top + plate photo bottom) */}
+          <motion.a
+            href="#contact"
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.08, ease: EASE }}
+            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+          >
+            <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
+              <h3 className="font-display text-[40px] leading-[1.08] font-medium">
+                Our
+                <br />
+                Location
+              </h3>
+              <div className="my-5 h-[2px] w-14 border-y border-white/80" />
+              <span className="text-[14px] font-medium tracking-[0.06em] transition-transform duration-200 group-hover:translate-x-1">
+                Contact Us &gt;
+              </span>
+            </div>
+            <div className="aspect-[3/2] w-full overflow-hidden bg-black">
+              <img
+                src="./images/derice/card-location-plate.jpg"
+                alt="Blue-rimmed white plate with fresh lime wedge"
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </div>
+          </motion.a>
         </div>
       </section>
 
-      {/* Horizontal 10-Photo Momentum Gallery Strip */}
+      {/* Complete Gallery — Every Unique Photo from dericeiowa.com & /our-gallery */}
       <section
         id="gallery"
-        ref={galleryRef}
-        className="w-full overflow-hidden border-t border-[#2C2A25] bg-[#121210] pt-16 pb-24"
+        className="w-full bg-[#F4F2EE] px-6 py-20 lg:px-16 lg:py-24"
       >
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-4 px-6 pb-10 sm:flex-row sm:items-end lg:px-16">
-          <div className="flex flex-col gap-2.5">
-            <span className="text-[11px] font-medium tracking-[0.22em] text-[#EAA422]">
-              PHOTO GALLERY · 10 DISHES
-            </span>
-            <h2 className="font-display text-[40px] leading-[1.08] font-normal tracking-[-0.01em] text-[#F5EFE6] sm:text-[48px]">
-              From the Wok &amp; Sushi Bar
-            </h2>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="text-[12px] tracking-[0.06em] text-[#B5ADA0]">
-              Click any dish to zoom in lightbox
-            </span>
-            <div className="flex h-8 items-center rounded-full border border-[#2C2A25] bg-[#1A1916] px-3.5 text-[11px] font-semibold tracking-[0.14em] text-[#EAA422]">
-              01 — 10
+        <div className="mx-auto max-w-[1440px]">
+          <div className="mb-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
+            <div>
+              <h2 className="font-display text-[46px] leading-[1.05] font-medium text-black sm:text-[56px]">
+                Gallery
+              </h2>
+              <svg width="84" height="16" viewBox="47.499 83.002 105.003 33.999" fill="none" aria-hidden="true" className="mt-2">
+                <path d="M51 90c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#1B75BC" strokeWidth="4" strokeLinecap="round" />
+                <path d="M51 102c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#1B75BC" strokeWidth="4" strokeLinecap="round" />
+              </svg>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => {
+                    setLightboxIdx(null)
+                    setCategory(cat)
+                  }}
+                  className={`rounded-[2px] px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                    category === cat
+                      ? 'bg-[#1B75BC] text-white'
+                      : 'border border-[#D5DCE2] bg-white text-[#2F2E2E] hover:border-[#1B75BC] hover:text-[#1B75BC]'
+                  }`}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
           </div>
-        </div>
 
-        {/* Scrollable & Momentum-Scrubbed Track */}
-        <div className="w-full overflow-x-auto no-scrollbar">
-          <motion.div
-            style={{ x: trackX }}
-            className="flex w-max items-start gap-6 px-6 lg:px-16 will-change-transform"
-          >
-            {GALLERY_ITEMS.map((item, idx) => (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+            {filteredPhotos.map((photo, idx) => (
               <button
-                key={`${item.title}-${idx}`}
+                key={photo.src}
                 type="button"
-                onClick={() => setSelectedIndex(idx)}
-                className={`group flex w-[280px] shrink-0 flex-col gap-3.5 text-left sm:w-[320px] cursor-pointer ${
-                  idx % 2 === 1 ? 'pt-7' : ''
-                }`}
+                onClick={() => setLightboxIdx(idx)}
+                className="group relative aspect-[4/3] w-full overflow-hidden rounded-[2px] bg-[#E5E2DC] text-left cursor-pointer focus:outline-2 focus:outline-[#1B75BC]"
               >
-                <div className="relative h-[340px] w-full overflow-hidden rounded-[4px] border border-[#2C2A25] bg-[#1A1916] sm:h-[380px]">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/0 transition-colors duration-200 group-hover:bg-black/30">
-                    <span className="flex h-11 w-11 scale-90 items-center justify-center rounded-full border border-[#EAA422] bg-[#121210]/85 text-[#EAA422] opacity-0 transition-all duration-200 group-hover:scale-100 group-hover:opacity-100">
-                      <ZoomIn size={18} />
-                    </span>
-                  </div>
-                </div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-display text-[22px] font-medium text-[#F5EFE6]">
-                    {item.title}
-                  </span>
-                  <span className="shrink-0 text-[11px] font-medium tracking-[0.12em] text-[#B5ADA0]">
-                    {String(idx + 1).padStart(2, '0')} / 10
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-transparent to-transparent p-3.5 opacity-0 transition-opacity duration-250 group-hover:opacity-100">
+                  <span className="font-display text-[19px] leading-tight font-medium text-white">
+                    {photo.title}
                   </span>
                 </div>
               </button>
             ))}
-          </motion.div>
-        </div>
-
-        {/* Progress Bar Indicator */}
-        <div className="mx-auto mt-10 flex max-w-[1440px] flex-col items-start justify-between gap-4 px-6 sm:flex-row sm:items-center lg:px-16">
-          <div className="relative h-[2px] w-full max-w-[320px] bg-[#2C2A25]">
-            <motion.div
-              style={{ scaleX: scrollYProgress, transformOrigin: '0% 50%' }}
-              className="h-full w-full bg-[#EAA422]"
-            />
           </div>
-          <span className="text-[11px] font-medium tracking-[0.18em] text-[#8A8275]">
-            MOMENTUM SCROLL STRIP · 10 PHOTOS · LIGHTBOX ENABLED
-          </span>
         </div>
       </section>
 
       {/* Lightbox Modal */}
       <AnimatePresence>
-        {selectedIndex !== null && (
+        {lightboxIdx !== null && filteredPhotos[lightboxIdx] && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm sm:p-8"
-            onClick={() => setSelectedIndex(null)}
+            onClick={() => setLightboxIdx(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
-            aria-label={GALLERY_ITEMS[selectedIndex].title}
+            aria-label={filteredPhotos[lightboxIdx].title}
           >
             <button
               type="button"
-              onClick={() => setSelectedIndex(null)}
-              aria-label="Close lightbox"
-              className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#2C2A25] bg-[#1A1916] text-white transition-colors hover:border-[#EAA422] hover:text-[#EAA422] cursor-pointer"
+              onClick={() => setLightboxIdx(null)}
+              aria-label="Close photo"
+              className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
             >
               <X size={20} />
             </button>
@@ -317,53 +317,41 @@ export default function FeatureCardsAndGallery() {
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                setSelectedIndex(
-                  (prev) => (prev - 1 + GALLERY_ITEMS.length) % GALLERY_ITEMS.length
-                )
+                setLightboxIdx((prev) => (prev - 1 + filteredPhotos.length) % filteredPhotos.length)
               }}
               aria-label="Previous photo"
-              className="absolute left-4 sm:left-8 flex h-11 w-11 items-center justify-center rounded-full border border-[#2C2A25] bg-[#1A1916] text-white transition-colors hover:border-[#EAA422] hover:text-[#EAA422] cursor-pointer"
+              className="absolute left-4 sm:left-8 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
             >
               <ChevronLeft size={22} />
             </button>
 
             <motion.div
-              key={selectedIndex}
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.96 }}
+              key={filteredPhotos[lightboxIdx].src}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.22, ease: EASE }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: EASE }}
               onClick={(e) => e.stopPropagation()}
-              className="flex max-h-[85vh] w-full max-w-[920px] flex-col overflow-hidden rounded-[4px] border border-[#2C2A25] bg-[#1A1916]"
+              className="flex max-h-[86vh] w-full max-w-[960px] flex-col items-center gap-4"
             >
               <img
-                src={GALLERY_ITEMS[selectedIndex].image}
-                alt={GALLERY_ITEMS[selectedIndex].alt}
-                className="max-h-[70vh] w-full object-contain bg-[#121210]"
+                src={filteredPhotos[lightboxIdx].src}
+                alt={filteredPhotos[lightboxIdx].title}
+                className="max-h-[75vh] w-full rounded-[2px] object-contain"
               />
-              <div className="flex items-center justify-between px-6 py-4">
-                <div>
-                  <p className="text-[11px] font-medium tracking-[0.2em] text-[#EAA422]">
-                    {GALLERY_ITEMS[selectedIndex].category.toUpperCase()}
-                  </p>
-                  <h3 className="font-display text-[26px] text-[#F5EFE6]">
-                    {GALLERY_ITEMS[selectedIndex].title}
-                  </h3>
-                </div>
-                <span className="text-[12px] font-medium tracking-[0.14em] text-[#B5ADA0]">
-                  {String(selectedIndex + 1).padStart(2, '0')} / 10
-                </span>
-              </div>
+              <p className="font-display text-[26px] font-medium text-white">
+                {filteredPhotos[lightboxIdx].title}
+              </p>
             </motion.div>
 
             <button
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                setSelectedIndex((prev) => (prev + 1) % GALLERY_ITEMS.length)
+                setLightboxIdx((prev) => (prev + 1) % filteredPhotos.length)
               }}
               aria-label="Next photo"
-              className="absolute right-4 sm:right-8 flex h-11 w-11 items-center justify-center rounded-full border border-[#2C2A25] bg-[#1A1916] text-white transition-colors hover:border-[#EAA422] hover:text-[#EAA422] cursor-pointer"
+              className="absolute right-4 sm:right-8 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
             >
               <ChevronRight size={22} />
             </button>

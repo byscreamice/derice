@@ -1,140 +1,112 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { ArrowRight } from 'lucide-react'
+import { motion, useReducedMotion } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1]
+const TOAST_MENU_URL = 'https://www.toasttab.com/derice-iowa'
 
 export default function OurStorySection() {
-  const sectionRef = useRef(null)
   const shouldReduceMotion = useReducedMotion()
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  })
-
-  // Secondary scroll-linked 3D rotation & vertical parallax on the Thai iced tea glass
-  const rotateY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [-10, 10])
-  const translateY = useTransform(scrollYProgress, [0, 1], shouldReduceMotion ? [0, 0] : [28, -28])
 
   return (
     <section
       id="our-story"
-      ref={sectionRef}
-      className="w-full border-y-4 border-white bg-[#F4F2EE] px-6 py-20 lg:px-16 lg:py-24"
+      className="relative w-full overflow-hidden bg-[#F4F2EE]"
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center gap-12 lg:flex-row lg:gap-18">
-        {/* Left: Scroll-linked 3D Thai Iced Tea Render */}
-        <div
-          className="flex w-full max-w-[540px] shrink-0 flex-col gap-4"
-          style={{ perspective: '1200px' }}
-        >
-          <motion.div
-            style={{
-              rotateY,
-              y: translateY,
-              transformStyle: 'preserve-3d',
-            }}
-            className="aspect-[27/32] w-full overflow-hidden rounded-[4px] border border-[#D8D2C7] bg-[#141311] shadow-[0_24px_60px_rgba(0,0,0,0.18)] will-change-transform"
-          >
-            <img
-              src="./images/story-thai-tea.jpg"
-              alt="Tall crystal glass of iced Thai tea with swirling condensed milk layers and glistening ice cubes"
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
-          </motion.div>
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] tracking-[0.15em]">
-            <span className="font-semibold text-[#484D56]">
-              SCROLL-LINKED 3D RENDER · ICED THAI TEA
-            </span>
-            <span className="font-medium text-[#1B75BC]">
-              SWIRLING CONDENSED MILK
-            </span>
-          </div>
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-2">
+        {/* Left: Real De Rice Sushi Photography */}
+        <div className="relative min-h-[380px] overflow-hidden bg-[#121210] lg:min-h-[600px]">
+          <img
+            src="./images/derice/story-sushi.jpg"
+            alt="Assorted nigiri and gunkan maki sushi presented on black slate"
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03]"
+          />
         </div>
 
-        {/* Right: Editorial Story Copy */}
-        <motion.div
-          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.65, ease: EASE }}
-          className="flex flex-1 flex-col gap-7"
+        {/* Right: Original Textured Paper Surface + Seigaiha Medallions + Copy */}
+        <div
+          className="relative flex flex-col justify-center px-8 py-16 sm:px-14 lg:px-20 lg:py-24"
+          style={{
+            backgroundImage: 'linear-gradient(rgba(255,255,255,0.78), rgba(255,255,255,0.78)), url("./images/derice/bg-paper.jpg")',
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+          }}
         >
-          <div className="flex flex-col gap-3.5">
-            <span className="text-[12px] font-semibold tracking-[0.24em] text-[#1B75BC]">
-              EST. JOHNSTON, IOWA
-            </span>
-            <h2 className="font-display text-[48px] leading-[1] font-medium tracking-[-0.01em] text-black sm:text-[64px]">
-              OUR STORY
-            </h2>
-            <svg width="84" height="12" viewBox="0 0 84 12" fill="none" aria-hidden="true">
-              <path
-                d="M1 6C7 1 13 1 19 6C25 11 31 11 37 6C43 1 49 1 55 6C61 11 67 11 73 6C76 3.5 79 2.5 83 4"
-                stroke="#FF6614"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
+          {/* Decorative Seigaiha wave medallions from original site */}
+          <img
+            src="./images/derice/wave-medallion.png"
+            alt=""
+            aria-hidden="true"
+            className="pointer-events-none absolute top-6 right-8 h-32 w-32 opacity-20 object-contain sm:h-40 sm:w-40"
+          />
 
-          <p className="text-[17px] leading-[30px] text-[#2F2E2E]">
-            Step into our buzzy dining room where warm, friendly service meets the
-            vibrant craft of both Thai and Japanese kitchens. Every dish begins with
-            fresh ingredients, aromatic herbs, and hand-selected fish prepared daily
-            by our experienced chefs.
-          </p>
-
-          <p className="text-[17px] leading-[30px] text-[#2F2E2E]">
-            From steaming curries and wok-kissed noodles to delicate sushi rolls,
-            pair your meal with our curated beverage selection — including bold,
-            strong Thai coffee and signature sweet iced Thai tea layered with
-            condensed milk.
-          </p>
-
-          {/* Highlights Row */}
-          <div className="grid grid-cols-1 gap-6 border-y border-[#DDD6CB] py-5 sm:grid-cols-3">
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[28px] font-semibold leading-[32px] text-[#1B75BC]">
-                Fresh Daily
-              </span>
-              <span className="text-[12px] font-medium text-[#484D56]">
-                Thai &amp; Japanese ingredients
-              </span>
+          <motion.div
+            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.65, ease: EASE }}
+            className="relative z-10 flex max-w-[540px] flex-col gap-6"
+          >
+            <div>
+              <h2 className="font-display text-[48px] leading-[1.04] font-medium tracking-[0.02em] text-black sm:text-[58px]">
+                OUR STORY
+              </h2>
+              <svg
+                width="84"
+                height="16"
+                viewBox="47.499 83.002 105.003 33.999"
+                fill="#DF9328"
+                aria-hidden="true"
+                className="mt-2"
+              >
+                <path d="M51 90c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#DF9328" strokeWidth="4" fill="none" strokeLinecap="round" />
+                <path d="M51 102c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#DF9328" strokeWidth="4" fill="none" strokeLinecap="round" />
+              </svg>
             </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[28px] font-semibold leading-[32px] text-[#1B75BC]">
-                Master Chefs
-              </span>
-              <span className="text-[12px] font-medium text-[#484D56]">
-                Wok &amp; sushi bar craft
-              </span>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[28px] font-semibold leading-[32px] text-[#1B75BC]">
-                Thai Coffee &amp; Tea
-              </span>
-              <span className="text-[12px] font-medium text-[#484D56]">
-                Strong brewed signatures
-              </span>
-            </div>
-          </div>
 
-          <div className="pt-1">
-            <motion.a
-              href="#menu"
-              whileHover={shouldReduceMotion ? undefined : { y: -1 }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.18, ease: EASE }}
-              className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[2px] bg-[#EAA422] px-9 text-[13px] font-semibold tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#d69319]"
-            >
-              <span>See Menu</span>
-              <ArrowRight size={15} strokeWidth={1.6} />
-            </motion.a>
-          </div>
-        </motion.div>
+            <div className="flex flex-col gap-4 text-[16px] leading-[28px] text-[#2F2E2E]">
+              <p>
+                Our beautiful restaurant has been specially designed for those who
+                want to enjoy delicious Thai and Japanese dishes, with a buzzy
+                vibe. Our services are friendly and top notch.
+              </p>
+              <p>
+                Besides, our food is made with only the freshest and best quality
+                Thai and Japanese ingredients, which add some extra aroma to the
+                satisfaction of all our guests.
+              </p>
+              <p>
+                All of our food is prepared by experienced chefs who are experts in
+                cooking the tastiest Thai and Japanese dishes. We equally serve our
+                guests with different types of drinks, including refreshing, warm,
+                and exotic beverages to suit their needs. Our drink options also
+                include strong Thai coffee and delicious Thai tea.
+              </p>
+            </div>
+
+            <div className="pt-2">
+              <motion.a
+                href={TOAST_MENU_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18, ease: EASE }}
+                className="inline-flex h-[48px] items-center justify-center rounded-[2px] bg-[#EAA422] px-9 text-[13px] font-semibold tracking-[0.1em] text-white transition-colors duration-200 hover:bg-[#d69319]"
+              >
+                See Menu
+              </motion.a>
+            </div>
+          </motion.div>
+        </div>
       </div>
+
+      {/* Original torn-paper seam */}
+      <img
+        src="./images/derice/torn-divider.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none block h-[32px] w-full bg-[#F4F2EE] object-cover object-bottom sm:h-[40px]"
+      />
     </section>
   )
 }

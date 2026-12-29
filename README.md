@@ -1,17 +1,11 @@
-# De Rice — Thai & Japanese Cuisine (dericeiowa.com) Redesign
+# De Rice — Thai & Japanese Cuisine (dericeiowa.com)
 
-A modern editorial redesign of **De Rice** (`dericeiowa.com`, Johnston, Iowa) built with **React**, **Vite**, **Tailwind CSS v4**, and **Framer Motion**.
+Redesigned website for **De Rice** in Johnston, Iowa (`dericeiowa.com`), built with **React**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and an optional **Genie 4 (`models/genie-4`)** live interactive virtual walkthrough using `@google/genai` WebRTC.
 
-Preserves the original site's section-by-section color sequence, navigation labels, hours, and contact facts while upgrading typography (`Cormorant Garamond` + `DM Sans`), responsive spacing, scroll-linked 3D food visuals, and reduced-motion accessibility.
-
-## Section Color Sequence
-1. **Top Navigation** — Crisp `#FFFFFF` header with `#1B75BC` Cobalt Blue brand crest, `#EAA422` active `Home` pill, and `ORDER ONLINE` CTA.
-2. **Hero & 3D Food Showcase** — Deep charcoal `#121210` stage with `#92BADC` ice-blue subtitle, tactile `OUR MENU` & `CALL NOW!` CTAs, and a scroll-scrubbed 3D perspective showcase of steaming Thai red curry & salmon omakase.
-3. **Quick Feature Cards & Horizontal Gallery Strip** — `#1B75BC` / `#FFFFFF` / `#1B75BC` staggered feature tiles (`Tasting Menu`, `Restaurant Hours`, `Our Location`) and a 10-photo momentum gallery strip with click-to-zoom lightbox.
-4. **Our Story** — Warm paper `#F4F2EE` surface pairing a scroll-linked 3D iced Thai tea visual with the restaurant's original story copy, `#FF6614` wave divider, and `#EAA422` gold `See Menu` button.
-5. **Opening Hours** — `#484D56` slate outer band → `#80440F` warm wood frame (`#1B75BC` top accent) → `#F4EEE6` warm cream sticky split layout with `#C52D27` red `Call Now!` button and full schedule blocks.
-6. **Contact Us** — `#1B75BC` Cobalt Blue band with `#EAA422` gold accents, contact details, and interactive `Tell us your experience!` form with `Success! Message received.` confirmation state.
-7. **Footer** — `#1B75BC` trim bars framing a `#80440F` warm sienna-brown multi-column footer with credits (`© 2020 Dericeiowa.com` · `NuchDesigns.com`).
+## Highlights
+- **Every Original Photo:** Bundles all 39 unique images, logos, textures, interior photos, storefront photos, and food photography directly from `dericeiowa.com` and `/our-gallery` under `public/images/derice/`.
+- **Clean, Badge-Free Editorial Design:** Preserves the original site's section order, color sequence (`#FFFFFF` nav → dark photo hero → `#F4F2EE` Our Story → `#1B75BC` / `#FFFFFF` / `#1B75BC` feature cards → full Gallery → dark virtual tour → `#484D56` / `#80440F` / `#F4EEE6` Opening Hours → `#1B75BC` Contact Us & Map → `#80440F` Footer), navigation links, ToastTab menu/order URL, hours, and contact facts.
+- **Interactive Virtual Tour (`models/genie-4`):** Uses `@google/genai` Live Interactions over WebRTC with ephemeral server-minted auth tokens (`api/genie-session.js`), `WASD`/arrow key controls, mid-session scene steering, and explicit `session.complete()` cleanup. Gracefully falls back to a smooth real-photo walkthrough when `GEMINI_API_KEY` is not set.
 
 ## Local Development
 ```bash
@@ -19,13 +13,15 @@ npm install
 npm run dev
 ```
 
+To enable live interactive Genie 4 WebRTC streaming locally (paid-tier Gemini API key):
+```bash
+cp .env.example .env.local
+# Add your GEMINI_API_KEY to .env.local
+GEMINI_API_KEY=your_key npm run dev
+```
+
 ## Production Build
 ```bash
 npm run build
 npm run preview
 ```
-
-## Motion & Accessibility
-- Uses Framer Motion `MotionConfig reducedMotion="user"` and `useReducedMotion()` so all scroll-linked 3D transforms and animations simplify cleanly when `prefers-reduced-motion` is enabled.
-- Smooth `cubic-bezier(0.22, 1, 0.36, 1)` easing on GPU-accelerated `transform` and `opacity` properties.
-- Lazy-loaded below-the-fold imagery with fixed aspect ratios to prevent layout shift.

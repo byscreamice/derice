@@ -6,22 +6,18 @@ const EASE = [0.22, 1, 0.36, 1]
 const SCHEDULE = [
   {
     day: 'Monday-Thursday',
-    displayDay: 'MONDAY – THURSDAY',
     times: ['LUNCH: 11 AM - 2 PM', 'DINNER: 5 PM - 9 PM'],
   },
   {
     day: 'Friday',
-    displayDay: 'FRIDAY',
     times: ['LUNCH: 11 AM - 2 PM', 'DINNER: 5 PM - 10 PM'],
   },
   {
     day: 'Saturday',
-    displayDay: 'SATURDAY',
     times: ['12 PM - 10 PM'],
   },
   {
     day: 'Sunday',
-    displayDay: 'SUNDAY',
     times: ['12 PM - 9 PM'],
   },
 ]
@@ -32,44 +28,47 @@ export default function OpeningHoursSection() {
   return (
     <section
       id="hours"
-      className="w-full bg-[#484D56] px-6 py-16 lg:px-16 lg:py-20"
+      className="relative w-full px-6 py-20 lg:px-16 lg:py-24"
+      style={{
+        backgroundImage:
+          'linear-gradient(rgba(72,77,86,0.72), rgba(72,77,86,0.72)), url("./images/derice/bg-stone.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
     >
-      {/* Warm Wood Outer Frame with Cobalt Blue Top Accent */}
-      <div className="mx-auto max-w-[1440px] rounded-[4px] border-t-4 border-[#1B75BC] bg-[#80440F] p-3 sm:p-[18px] shadow-[0_24px_60px_rgba(0,0,0,0.3)]">
-        <div className="flex flex-col items-start gap-12 rounded-[2px] bg-[#F4EEE6] p-8 sm:p-12 lg:flex-row lg:gap-18 lg:p-16">
+      {/* Original warm wood-grain frame with cobalt blue accent */}
+      <div
+        className="mx-auto max-w-[1440px] rounded-[4px] border-t-4 border-[#1B75BC] p-3.5 sm:p-5 shadow-[0_24px_64px_rgba(0,0,0,0.35)]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(128,68,15,0.58), rgba(128,68,15,0.58)), url("./images/derice/bg-wood.jpg")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+      >
+        <div className="flex flex-col items-start gap-12 rounded-[2px] bg-[#F4EEE6]/95 p-8 sm:p-12 lg:flex-row lg:gap-18 lg:p-16">
           {/* Sticky Left Column */}
-          <div className="flex w-full flex-col gap-5 lg:sticky lg:top-28 lg:w-[420px] lg:shrink-0">
-            <span className="text-[12px] font-semibold tracking-[0.24em] text-[#1B75BC]">
-              DINING SCHEDULE
-            </span>
-            <h2 className="font-display text-[44px] leading-[1.04] font-medium tracking-[-0.01em] text-black sm:text-[56px]">
+          <div className="flex w-full flex-col gap-5 lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0">
+            <h2 className="font-display text-[46px] leading-[1.04] font-medium tracking-[0.01em] text-black sm:text-[56px]">
               OPENING HOURS
             </h2>
-            <svg width="84" height="12" viewBox="0 0 84 12" fill="none" aria-hidden="true">
-              <path
-                d="M1 6C7 1 13 1 19 6C25 11 31 11 37 6C43 1 49 1 55 6C61 11 67 11 73 6C76 3.5 79 2.5 83 4"
-                stroke="#C52D27"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
+            <svg width="84" height="16" viewBox="47.499 83.002 105.003 33.999" fill="none" aria-hidden="true">
+              <path d="M51 90c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#C52D27" strokeWidth="4" strokeLinecap="round" />
+              <path d="M51 102c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#C52D27" strokeWidth="4" strokeLinecap="round" />
             </svg>
-            <p className="text-[15px] leading-[26px] text-[#2F2E2E]">
-              Reserve a table for dinner, stop in for weekday lunch, or call ahead
-              for fresh Thai &amp; Japanese takeout in Johnston.
-            </p>
             <div className="flex flex-wrap items-center gap-4 pt-3">
               <motion.a
-                href="tel:515-635-0682"
+                href="tel:+1-515-635-0682"
                 whileHover={shouldReduceMotion ? undefined : { y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.18, ease: EASE }}
-                className="inline-flex h-[52px] items-center justify-center gap-2.5 rounded-[2px] bg-[#C52D27] px-8 text-[13px] font-semibold tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#ad2621]"
+                className="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-[2px] bg-[#C52D27] px-8 text-[13px] font-semibold tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#ad2621]"
               >
                 <Phone size={14} strokeWidth={1.6} />
                 <span>Call Now!</span>
               </motion.a>
               <a
-                href="tel:515-635-0682"
+                href="tel:+1-515-635-0682"
                 className="text-[14px] font-semibold tracking-[0.06em] text-[#484D56] transition-colors hover:text-[#1B75BC]"
               >
                 515-635-0682
@@ -77,12 +76,12 @@ export default function OpeningHoursSection() {
             </div>
           </div>
 
-          {/* Right Schedule Cards */}
+          {/* Right Schedule Rows */}
           <div className="flex w-full flex-1 flex-col">
             {SCHEDULE.map((block, idx) => (
               <motion.div
                 key={block.day}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{
@@ -94,8 +93,8 @@ export default function OpeningHoursSection() {
                   idx === SCHEDULE.length - 1 ? 'border-b' : ''
                 }`}
               >
-                <span className="text-[13px] font-bold tracking-[0.16em] text-[#1B75BC]">
-                  {block.displayDay}
+                <span className="text-[13px] font-bold tracking-[0.12em] text-[#1B75BC]">
+                  {block.day}
                 </span>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
                   {block.times.map((time, tIdx) => (

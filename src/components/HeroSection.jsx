@@ -1,142 +1,153 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion'
-import { ArrowRight, Phone, ArrowDown } from 'lucide-react'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
+import { Phone, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const EASE = [0.22, 1, 0.36, 1]
+const TOAST_MENU_URL = 'https://www.toasttab.com/derice-iowa'
+
+const SLIDES = [
+  {
+    src: './images/derice/hero-sushi.jpg',
+    alt: 'Nigiri sushi platter on a wooden board with bamboo mat and chopsticks',
+  },
+  {
+    src: './images/derice/hero-curry.jpg',
+    alt: 'Bowl of Thai red curry with fresh herbs and pea eggplants on rustic wood',
+  },
+]
 
 export default function HeroSection() {
-  const sectionRef = useRef(null)
+  const [index, setIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
+  useEffect(() => {
+    if (shouldReduceMotion) return
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % SLIDES.length)
+    }, 6500)
+    return () => clearInterval(timer)
+  }, [shouldReduceMotion])
 
-  // Smooth GPU-accelerated 3D orbit/tilt scrub as the user scrolls past the hero
-  const rotateX = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 10])
-  const rotateY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : -6])
-  const scale = useTransform(scrollYProgress, [0, 1], [1, shouldReduceMotion ? 1 : 0.94])
-  const dishY = useTransform(scrollYProgress, [0, 1], [0, shouldReduceMotion ? 0 : 38])
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.9], [1, shouldReduceMotion ? 1 : 0.65])
+  const goPrev = () => setIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length)
+  const goNext = () => setIndex((prev) => (prev + 1) % SLIDES.length)
 
   return (
     <section
       id="home"
-      ref={sectionRef}
-      className="relative flex w-full flex-col items-center overflow-hidden bg-[#121210] px-6 pt-14 pb-20 lg:px-16 lg:pt-16 lg:pb-24"
+      className="relative flex min-h-[76vh] w-full flex-col items-center justify-center overflow-hidden bg-black px-6 py-24 lg:min-h-[82vh] lg:px-16"
     >
-      {/* Editorial Header */}
+      {/* Full-bleed 2-slide real De Rice Hero Photography */}
+      <AnimatePresence mode="sync">
+        <motion.img
+          key={SLIDES[index].src}
+          src={SLIDES[index].src}
+          alt={SLIDES[index].alt}
+          initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 1.04 }}
+          animate={{ opacity: 0.42, scale: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: shouldReduceMotion ? 0.2 : 1.1, ease: EASE }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </AnimatePresence>
+
+      {/* Subtle vertical vignette for crisp WCAG AA contrast */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/70"
+      />
+
+      {/* Center Content */}
       <motion.div
-        style={{ opacity: heroOpacity }}
         initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: EASE }}
-        className="flex max-w-[880px] flex-col items-center gap-4 text-center"
+        transition={{ duration: 0.75, ease: EASE }}
+        className="relative z-10 flex max-w-[780px] flex-col items-center text-center"
       >
-        <span className="text-[12px] font-medium tracking-[0.28em] text-white">
-          - JOHNSTON, IOWA -
-        </span>
-        <h1 className="font-display text-[64px] leading-[0.94] font-normal tracking-[0.06em] text-white sm:text-[84px] lg:text-[104px]">
-          DE RICE
-        </h1>
-        <p className="text-[13px] font-medium tracking-[0.32em] text-[#92BADC] sm:text-[14px]">
+        <div className="mb-4 flex items-center justify-center gap-4 sm:gap-6">
+          <img
+            src="./images/derice/hero-emblem.png"
+            alt=""
+            aria-hidden="true"
+            className="h-14 w-14 object-contain sm:h-18 sm:w-18"
+          />
+          <h1 className="font-display text-[64px] leading-none font-normal tracking-[0.06em] text-white sm:text-[88px] lg:text-[104px]">
+            DE RICE
+          </h1>
+        </div>
+
+        <p className="text-[13px] font-semibold tracking-[0.3em] text-[#92BADC] sm:text-[15px]">
           THAI &amp; JAPANESE CUISINE
         </p>
-      </motion.div>
 
-      {/* Tactile CTA Buttons */}
-      <motion.div
-        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, delay: 0.08, ease: EASE }}
-        className="mt-9 flex flex-wrap items-center justify-center gap-4"
-      >
-        <motion.a
-          href="#menu"
-          whileHover={shouldReduceMotion ? undefined : { y: -1 }}
-          whileTap={{ scale: 0.98 }}
-          transition={{ duration: 0.18, ease: EASE }}
-          className="flex h-[52px] items-center justify-center gap-2.5 rounded-[2px] bg-[#1B75BC] px-9 text-[12px] font-semibold tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#15629E]"
-        >
-          <span>OUR MENU</span>
-          <ArrowRight size={15} strokeWidth={1.6} />
-        </motion.a>
-        <motion.a
-          href="tel:515-635-0682"
-          whileHover={shouldReduceMotion ? undefined : { y: -1 }}
-          whileTap={{ scale: 0.98 }}
-          transition={{ duration: 0.18, ease: EASE }}
-          className="flex h-[52px] items-center justify-center gap-2.5 rounded-[2px] border-2 border-[#1B75BC] bg-white px-8 text-[12px] font-semibold tracking-[0.18em] text-black transition-colors duration-200 hover:bg-[#F4F2EE]"
-        >
-          <Phone size={14} strokeWidth={1.6} className="text-[#1B75BC]" />
-          <span>CALL NOW!</span>
-        </motion.a>
-      </motion.div>
+        <p className="mt-3 text-[12px] font-medium tracking-[0.26em] text-white sm:text-[13px]">
+          - JOHNSTON, IOWA -
+        </p>
 
-      {/* 3D Food Showcase Stage */}
-      <div
-        className="mt-11 flex w-full max-w-[1240px] flex-col items-center gap-5"
-        style={{ perspective: '1400px' }}
-      >
-        <motion.div
-          style={{
-            rotateX,
-            rotateY,
-            scale,
-            y: dishY,
-            transformStyle: 'preserve-3d',
-          }}
-          className="relative w-full aspect-[16/9] max-h-[560px] overflow-hidden rounded-[4px] border border-[#2C2A25] bg-[#121210] shadow-[0_32px_80px_rgba(0,0,0,0.65)] will-change-transform"
-        >
-          <img
-            src="./images/hero-3d-food.jpg"
-            alt="Steaming ceramic bowl of Thai red curry garnished with fresh Thai basil and chili alongside a slate plate of glossy salmon nigiri and dragon roll"
-            className="h-full w-full object-cover"
-          />
-
-          {/* Subtle rising steam particles overlay (disabled when reduced motion is enabled) */}
-          {!shouldReduceMotion && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 overflow-hidden"
-            >
-              <div
-                className="steam-wisp absolute left-[28%] top-[24%] h-28 w-16 rounded-full bg-gradient-to-t from-transparent via-[#F5EFE6]/15 to-transparent blur-2xl"
-                style={{ animationDelay: '0s' }}
-              />
-              <div
-                className="steam-wisp absolute left-[34%] top-[20%] h-32 w-20 rounded-full bg-gradient-to-t from-transparent via-[#F5EFE6]/12 to-transparent blur-2xl"
-                style={{ animationDelay: '1.6s' }}
-              />
-              <div
-                className="steam-wisp absolute left-[23%] top-[28%] h-24 w-14 rounded-full bg-gradient-to-t from-transparent via-[#EAA422]/10 to-transparent blur-2xl"
-                style={{ animationDelay: '3.1s' }}
-              />
-            </div>
-          )}
-
-          {/* Subtle warm ceramic rim glow */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#121210]/45 via-transparent to-transparent"
-          />
-        </motion.div>
-
-        {/* Stage Caption Bar */}
-        <div className="flex w-full flex-col items-start justify-between gap-2 px-1 sm:flex-row sm:items-center">
-          <span className="text-[11px] font-medium tracking-[0.18em] text-[#B5ADA0]">
-            INTERACTIVE 3D DISH · STEAMING THAI RED CURRY &amp; SALMON OMAKASE
-          </span>
-          <a
-            href="#menu"
-            className="flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-[#EAA422] transition-opacity hover:opacity-80"
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          <motion.a
+            href={TOAST_MENU_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.18, ease: EASE }}
+            className="flex h-[50px] min-w-[168px] items-center justify-center rounded-[2px] bg-[#1B75BC] px-8 text-[12px] font-semibold tracking-[0.18em] text-white transition-colors duration-200 hover:bg-[#15629E]"
           >
-            <span>SCROLL TO ORBIT</span>
-            <ArrowDown size={14} strokeWidth={1.5} />
-          </a>
+            OUR MENU
+          </motion.a>
+          <motion.a
+            href="tel:+1-515-635-0682"
+            whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+            whileTap={{ scale: 0.98 }}
+            transition={{ duration: 0.18, ease: EASE }}
+            className="flex h-[50px] min-w-[168px] items-center justify-center gap-2 rounded-[2px] border-2 border-[#1B75BC] bg-white px-8 text-[12px] font-semibold tracking-[0.18em] text-black transition-colors duration-200 hover:bg-[#C52D27] hover:border-[#C52D27] hover:text-white"
+          >
+            <Phone size={14} strokeWidth={1.7} />
+            <span>CALL NOW!</span>
+          </motion.a>
         </div>
+      </motion.div>
+
+      {/* Slide Controls */}
+      <button
+        type="button"
+        onClick={goPrev}
+        aria-label="Previous hero photo"
+        className="absolute left-4 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-black/40 hover:text-white cursor-pointer sm:left-8"
+      >
+        <ChevronLeft size={24} strokeWidth={1.5} />
+      </button>
+      <button
+        type="button"
+        onClick={goNext}
+        aria-label="Next hero photo"
+        className="absolute right-4 top-1/2 z-10 -translate-y-1/2 flex h-10 w-10 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-black/40 hover:text-white cursor-pointer sm:right-8"
+      >
+        <ChevronRight size={24} strokeWidth={1.5} />
+      </button>
+
+      {/* Minimal Dots */}
+      <div className="absolute bottom-14 z-10 flex items-center gap-2.5">
+        {SLIDES.map((s, i) => (
+          <button
+            key={s.src}
+            type="button"
+            onClick={() => setIndex(i)}
+            aria-label={`View slide ${i + 1}`}
+            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+              i === index ? 'w-7 bg-white' : 'w-2 bg-white/40 hover:bg-white/70'
+            }`}
+          />
+        ))}
       </div>
+
+      {/* Original subtle white torn-paper seam */}
+      <img
+        src="./images/derice/torn-divider.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -bottom-px left-0 h-[36px] w-full object-cover object-bottom sm:h-[48px]"
+      />
     </section>
   )
 }
