@@ -274,6 +274,9 @@ export default function SceneCanvas({ scrollProgressRef, reducedMotion }) {
       // Clean non-glowing metallic gold rim response
       emberMat.metalness = 0.78 + tWalk * 0.16
 
+      // Gently fade the 3D background out while scrolling across the Showcase food photography
+      renderer.domElement.style.opacity = String(1 - tShowcase * 0.92)
+
       renderer.render(scene, camera)
     }
 

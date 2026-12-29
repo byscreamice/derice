@@ -7,14 +7,14 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SHOWCASE_ITEMS = [
   {
-    src: './images/derice/hero-sushi.jpg',
+    src: './images/derice/hero-curry.jpg',
     title: 'Assorted Nigiri Platter',
     meta: 'SUSHI BAR',
     span: 'lg:col-span-7 lg:row-span-2',
     aspect: 'aspect-[16/10] lg:aspect-auto lg:h-full',
   },
   {
-    src: './images/derice/hero-curry.jpg',
+    src: './images/derice/hero-sushi.jpg',
     title: 'Thai Red Curry',
     meta: 'CURRY KITCHEN',
     span: 'lg:col-span-5',
@@ -124,7 +124,7 @@ export default function BentoShowcase({ reducedMotion }) {
   return (
     <section
       id="showcase"
-      className="relative z-10 w-full px-6 py-24 lg:px-12 lg:py-32"
+      className="relative z-10 w-full bg-[#121210] px-6 py-24 lg:px-12 lg:py-32"
     >
       <div className="mx-auto max-w-[1380px]">
         <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -162,12 +162,18 @@ export default function BentoShowcase({ reducedMotion }) {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/85 via-[#0B0C0E]/15 to-transparent" />
+                <div
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.48) 34%, rgba(0,0,0,0) 58%)',
+                  }}
+                />
                 <div className="absolute right-0 bottom-0 left-0 p-6">
-                  <span className="font-mono-label text-[10px] uppercase tracking-[0.2em] text-[#92BADC]">
+                  <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.2em] text-[#92BADC]">
                     {item.meta}
                   </span>
-                  <h3 className="mt-1 font-display text-[22px] font-semibold text-[#F5F5F7]">
+                  <h3 className="mt-1 font-display text-[22px] font-semibold text-white">
                     {item.title}
                   </h3>
                 </div>

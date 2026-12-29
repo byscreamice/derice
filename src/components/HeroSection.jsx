@@ -80,7 +80,7 @@ export default function HeroSection({ reducedMotion }) {
             onMouseLeave={onCtaLeave}
             className="inline-flex h-[54px] items-center gap-2.5 rounded-full bg-[#1B75BC] px-8 text-[14px] font-semibold text-white transition-[transform,background-color] duration-200 ease-out hover:bg-[#15629E]"
           >
-            <span>Explore Menu</span>
+            <span>Order Online</span>
             <ArrowUpRight size={17} strokeWidth={2} />
           </a>
 
