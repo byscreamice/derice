@@ -95,7 +95,7 @@ export default function HeroSection({ reducedMotion }) {
 
           <a
             href="tel:+1-515-635-0682"
-            className="inline-flex h-[54px] items-center gap-2 rounded-full border border-white/55 bg-[#121210]/45 px-8 text-[14px] font-medium text-[#F5F5F7] backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-[#121210]"
+            className="inline-flex h-[54px] items-center gap-2 rounded-full border border-white/45 bg-[#121210] px-8 text-[14px] font-medium text-[#F5F5F7] transition-colors duration-200 hover:bg-white hover:text-[#121210]"
           >
             <span>Call&nbsp;515-635-0682</span>
           </a>

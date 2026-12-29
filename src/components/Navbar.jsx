@@ -57,8 +57,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 right-0 left-0 z-40 border-b transition-all duration-300 ${
         compact
-          ? 'h-16 border-white/10 bg-[#121210]/85 backdrop-blur-md shadow-[0_8px_28px_rgba(0,0,0,0.4)]'
-          : 'h-20 border-white/5 bg-[#121210]/55 backdrop-blur-sm'
+          ? 'h-16 border-[#2C2A25] bg-[#121210] shadow-[0_6px_20px_rgba(0,0,0,0.45)]'
+          : 'h-20 border-[#24231F] bg-[#121210]'
       }`}
     >
       <div className="mx-auto flex h-full max-w-[1380px] items-center justify-between px-6 lg:px-12">
@@ -108,10 +108,10 @@ export default function Navbar() {
         <div className="flex items-center gap-3.5">
           {compact && status && (
             <span
-              className={`hidden sm:inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium tracking-[0.04em] transition-opacity duration-300 ${
+              className={`hidden sm:inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[11px] font-medium tracking-[0.04em] ${
                 status.open
-                  ? 'border-[#D4A24C]/40 bg-[#D4A24C]/12 text-[#F4E3C1]'
-                  : 'border-white/15 bg-white/[0.05] text-[#D1D5DB]'
+                  ? 'border-[#2E7D32] bg-[#142617] text-[#C8E6C9]'
+                  : 'border-[#3A3832] bg-[#1E1D1A] text-[#D1D5DB]'
               }`}
             >
               <span
