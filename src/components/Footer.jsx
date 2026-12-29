@@ -1,4 +1,12 @@
-export default function Footer() {
+export default function Footer({ onTabChange }) {
+  const go = (tabId) => {
+    if (onTabChange) {
+      onTabChange(tabId)
+      return
+    }
+    window.location.hash = tabId
+  }
+
   return (
     <footer
       className="w-full border-y-[10px] border-[#1B75BC] text-white"
@@ -10,8 +18,11 @@ export default function Footer() {
       }}
     >
       <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-10 px-6 py-14 md:flex-row md:items-center lg:px-16">
-        {/* Wordmark Crest */}
-        <a href="#home" className="flex items-center gap-3.5">
+        <button
+          type="button"
+          onClick={() => go('overview')}
+          className="flex items-center gap-3.5 text-left cursor-pointer"
+        >
           <img
             src="./images/derice/hero-emblem.png"
             alt="De Rice emblem"
@@ -25,9 +36,8 @@ export default function Footer() {
               Thai &amp; Japanese Cuisine
             </span>
           </div>
-        </a>
+        </button>
 
-        {/* Contact Details */}
         <div className="flex flex-col gap-1.5 text-[14px] leading-[24px] text-white md:text-right">
           <span>8460 Birchwood Ct, Suite #100, Johnston, Iowa 50131</span>
           <a href="tel:+1-515-635-0682" className="hover:underline">
@@ -39,12 +49,16 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Minimal Copyright Bar */}
       <div className="border-t border-white/15">
         <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-3 px-6 py-5 text-[13px] text-[#F2E6DA] sm:flex-row lg:px-16">
           <span>© 2026 Dericeiowa.com</span>
-          <div className="flex items-center gap-6 font-display text-[13px] uppercase tracking-[0.1em]">
-            <a href="#our-story" className="hover:text-white">Our Story</a>
+          <div className="flex flex-wrap items-center gap-6 font-display text-[13px] uppercase tracking-[0.1em]">
+            <button type="button" onClick={() => go('overview')} className="hover:text-white cursor-pointer">
+              Home
+            </button>
+            <button type="button" onClick={() => go('kitchen-3d')} className="hover:text-white cursor-pointer">
+              3D Kitchen
+            </button>
             <a
               href="https://www.toasttab.com/derice-iowa"
               target="_blank"
@@ -53,8 +67,12 @@ export default function Footer() {
             >
               Menu
             </a>
-            <a href="#gallery" className="hover:text-white">Gallery</a>
-            <a href="#contact" className="hover:text-white">Contact Us</a>
+            <button type="button" onClick={() => go('gallery')} className="hover:text-white cursor-pointer">
+              Gallery
+            </button>
+            <button type="button" onClick={() => go('visit')} className="hover:text-white cursor-pointer">
+              Hours &amp; Contact
+            </button>
           </div>
         </div>
       </div>

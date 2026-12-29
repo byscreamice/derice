@@ -56,9 +56,142 @@ const GALLERY_PHOTOS = [
 
 const CATEGORIES = ['All', 'Thai Cuisine', 'Sushi & Sashimi', 'Interior']
 
-export default function FeatureCardsAndGallery() {
+export function FeatureCardsSection({ onTabChange }) {
   const shouldReduceMotion = useReducedMotion()
   const [slideIdx, setSlideIdx] = useState(0)
+
+  // Quiet auto-advance on the center card slideshow
+  useEffect(() => {
+    if (shouldReduceMotion) return
+    const timer = setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % CENTER_SLIDESHOW.length)
+    }, 4600)
+    return () => clearInterval(timer)
+  }, [shouldReduceMotion])
+
+  return (
+    <section
+      id="menu"
+      className="w-full px-6 py-20 lg:px-16 lg:py-24"
+      style={{
+        backgroundImage:
+          'linear-gradient(rgba(0,0,0,0.68), rgba(0,0,0,0.68)), url("./images/derice/bg-spices.jpg")',
+        backgroundSize: 'cover',
+        backgroundPosition: 'center',
+      }}
+    >
+      <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-7 md:grid-cols-3">
+        {/* Card 1: Tasting Menu */}
+        <motion.a
+          href={TOAST_MENU_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, ease: EASE }}
+          whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+          className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+        >
+          <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
+            <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em]">
+              Tasting
+              <br />
+              Menu
+            </h3>
+            <div className="my-5 h-[2px] w-14 border-y border-white/75" />
+            <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] transition-transform duration-200 group-hover:translate-x-1">
+              See Our Menu &gt;
+            </span>
+          </div>
+          <div className="aspect-[3/2] w-full overflow-hidden bg-black">
+            <img
+              src="./images/derice/card-pad-thai.jpg"
+              alt="Shrimp Pad Thai with bean sprouts and lime wedges"
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        </motion.a>
+
+        {/* Card 2: Embedded Slideshow + Restaurant Hours */}
+        <motion.div
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.05, ease: EASE }}
+          className="flex flex-col overflow-hidden rounded-[2px] border border-[#D5DCE2] bg-white shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
+        >
+          <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#121210]">
+            <AnimatePresence mode="sync">
+              <motion.img
+                key={CENTER_SLIDESHOW[slideIdx].src}
+                src={CENTER_SLIDESHOW[slideIdx].src}
+                alt={CENTER_SLIDESHOW[slideIdx].alt}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </AnimatePresence>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onTabChange?.('visit')}
+            className="group flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-[#484D56] cursor-pointer"
+          >
+            <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em] text-black">
+              Restaurant
+              <br />
+              Hours
+            </h3>
+            <div className="my-5 h-[2px] w-14 border-y border-[#484D56]/60" />
+            <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] text-[#1B75BC] transition-transform duration-200 group-hover:translate-x-1">
+              See Hours &gt;
+            </span>
+          </button>
+        </motion.div>
+
+        {/* Card 3: Our Location */}
+        <motion.button
+          type="button"
+          onClick={() => onTabChange?.('visit')}
+          initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.1, ease: EASE }}
+          whileHover={shouldReduceMotion ? undefined : { y: -4 }}
+          className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.5)] cursor-pointer text-left"
+        >
+          <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
+            <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em]">
+              Our
+              <br />
+              Location
+            </h3>
+            <div className="my-5 h-[2px] w-14 border-y border-white/75" />
+            <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] transition-transform duration-200 group-hover:translate-x-1">
+              Contact Us &gt;
+            </span>
+          </div>
+          <div className="aspect-[3/2] w-full overflow-hidden bg-black">
+            <img
+              src="./images/derice/card-location-plate.jpg"
+              alt="Blue-rimmed white plate with fresh lime wedge"
+              loading="lazy"
+              className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+          </div>
+        </motion.button>
+      </div>
+    </section>
+  )
+}
+
+export function GallerySection() {
+  const shouldReduceMotion = useReducedMotion()
   const [category, setCategory] = useState('All')
   const [showAll, setShowAll] = useState(false)
   const [lightboxIdx, setLightboxIdx] = useState(null)
@@ -73,16 +206,6 @@ export default function FeatureCardsAndGallery() {
       ? filteredPhotos.slice(0, INITIAL_VISIBLE)
       : filteredPhotos
 
-  // Quiet auto-advance on the center card slideshow
-  useEffect(() => {
-    if (shouldReduceMotion) return
-    const timer = setInterval(() => {
-      setSlideIdx((prev) => (prev + 1) % CENTER_SLIDESHOW.length)
-    }, 4600)
-    return () => clearInterval(timer)
-  }, [shouldReduceMotion])
-
-  // Keyboard navigation in lightbox
   useEffect(() => {
     function handleKeyDown(e) {
       if (lightboxIdx === null) return
@@ -100,122 +223,6 @@ export default function FeatureCardsAndGallery() {
 
   return (
     <>
-      {/* 3-Card Feature Row matching original color sequence (#1B75BC / #FFFFFF / #1B75BC) */}
-      <section
-        id="menu"
-        className="w-full px-6 py-20 lg:px-16 lg:py-24"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(0,0,0,0.68), rgba(0,0,0,0.68)), url("./images/derice/bg-spices.jpg")',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-7 md:grid-cols-3">
-          {/* Card 1: Tasting Menu */}
-          <motion.a
-            href={TOAST_MENU_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, ease: EASE }}
-            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
-          >
-            <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
-              <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em]">
-                Tasting
-                <br />
-                Menu
-              </h3>
-              <div className="my-5 h-[2px] w-14 border-y border-white/75" />
-              <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] transition-transform duration-200 group-hover:translate-x-1">
-                See Our Menu &gt;
-              </span>
-            </div>
-            <div className="aspect-[3/2] w-full overflow-hidden bg-black">
-              <img
-                src="./images/derice/card-pad-thai.jpg"
-                alt="Shrimp Pad Thai with bean sprouts and lime wedges"
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-          </motion.a>
-
-          {/* Card 2: Embedded Slideshow + Restaurant Hours */}
-          <motion.div
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.05, ease: EASE }}
-            className="flex flex-col overflow-hidden rounded-[2px] border border-[#D5DCE2] bg-white shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
-          >
-            <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#121210]">
-              <AnimatePresence mode="sync">
-                <motion.img
-                  key={CENTER_SLIDESHOW[slideIdx].src}
-                  src={CENTER_SLIDESHOW[slideIdx].src}
-                  alt={CENTER_SLIDESHOW[slideIdx].alt}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.6, ease: EASE }}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
-              </AnimatePresence>
-            </div>
-
-            <a
-              href="#hours"
-              className="group flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-[#484D56]"
-            >
-              <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em] text-black">
-                Restaurant
-                <br />
-                Hours
-              </h3>
-              <div className="my-5 h-[2px] w-14 border-y border-[#484D56]/60" />
-              <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] text-[#1B75BC] transition-transform duration-200 group-hover:translate-x-1">
-                See Hours &gt;
-              </span>
-            </a>
-          </motion.div>
-
-          {/* Card 3: Our Location */}
-          <motion.a
-            href="#contact"
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.1, ease: EASE }}
-            whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
-          >
-            <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
-              <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em]">
-                Our
-                <br />
-                Location
-              </h3>
-              <div className="my-5 h-[2px] w-14 border-y border-white/75" />
-              <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] transition-transform duration-200 group-hover:translate-x-1">
-                Contact Us &gt;
-              </span>
-            </div>
-            <div className="aspect-[3/2] w-full overflow-hidden bg-black">
-              <img
-                src="./images/derice/card-location-plate.jpg"
-                alt="Blue-rimmed white plate with fresh lime wedge"
-                loading="lazy"
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-          </motion.a>
-        </div>
-      </section>
 
       {/* Curated Gallery — 9 photos initially on All, expandable to all 29 original photos */}
       <section

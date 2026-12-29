@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
-import { Phone } from 'lucide-react'
+import { Phone, Box } from 'lucide-react'
 
 const EASE = [0.22, 1, 0.36, 1]
 const TOAST_MENU_URL = 'https://www.toasttab.com/derice-iowa'
@@ -16,11 +16,10 @@ const SLIDES = [
   },
 ]
 
-export default function HeroSection() {
+export default function HeroSection({ onOpen3D }) {
   const [index, setIndex] = useState(0)
   const shouldReduceMotion = useReducedMotion()
 
-  // Quiet ambient crossfade between the two real hero photographs — no extra arrows or dots
   useEffect(() => {
     if (shouldReduceMotion) return
     const timer = setInterval(() => {
@@ -32,29 +31,26 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="relative flex min-h-[74vh] w-full flex-col items-center justify-center overflow-hidden bg-black px-6 py-24 lg:min-h-[82vh] lg:px-16"
+      className="relative flex min-h-[72vh] w-full flex-col items-center justify-center overflow-hidden bg-black px-6 py-24 lg:min-h-[78vh] lg:px-16"
     >
-      {/* Full-bleed darkened De Rice food photography */}
       <AnimatePresence mode="sync">
         <motion.img
           key={SLIDES[index].src}
           src={SLIDES[index].src}
           alt={SLIDES[index].alt}
           initial={{ opacity: 0, scale: shouldReduceMotion ? 1 : 1.03 }}
-          animate={{ opacity: 0.45, scale: 1 }}
+          animate={{ opacity: 0.46, scale: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: shouldReduceMotion ? 0.2 : 1.2, ease: EASE }}
           className="absolute inset-0 h-full w-full object-cover"
         />
       </AnimatePresence>
 
-      {/* Clean gradient scrim for crisp legibility */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/75"
       />
 
-      {/* Centered Condensed Display Wordmark (matching DE RICE logo font) */}
       <motion.div
         initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
         animate={{ opacity: 1, y: 0 }}
@@ -73,7 +69,6 @@ export default function HeroSection() {
           Johnston, Iowa
         </p>
 
-        {/* Solid primary + refined transparent ghost secondary CTA */}
         <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
           <motion.a
             href={TOAST_MENU_URL}
@@ -82,7 +77,7 @@ export default function HeroSection() {
             whileHover={shouldReduceMotion ? undefined : { y: -1 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.18, ease: EASE }}
-            className="flex h-[52px] min-w-[176px] items-center justify-center rounded-[2px] bg-[#1B75BC] px-9 font-display text-[15px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#15629E]"
+            className="flex h-[52px] min-w-[172px] items-center justify-center rounded-[2px] bg-[#1B75BC] px-8 font-display text-[15px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#15629E]"
           >
             Our Menu
           </motion.a>
@@ -91,11 +86,21 @@ export default function HeroSection() {
             whileHover={shouldReduceMotion ? undefined : { y: -1 }}
             whileTap={{ scale: 0.98 }}
             transition={{ duration: 0.18, ease: EASE }}
-            className="flex h-[52px] min-w-[176px] items-center justify-center gap-2.5 rounded-[2px] border border-white/80 bg-transparent px-9 font-display text-[15px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-[2px] transition-colors duration-200 hover:bg-white hover:text-black"
+            className="flex h-[52px] min-w-[172px] items-center justify-center gap-2.5 rounded-[2px] border border-white/80 bg-transparent px-8 font-display text-[15px] font-medium uppercase tracking-[0.14em] text-white backdrop-blur-[2px] transition-colors duration-200 hover:bg-white hover:text-black"
           >
             <Phone size={15} strokeWidth={1.6} />
             <span>Call Now!</span>
           </motion.a>
+          {onOpen3D && (
+            <button
+              type="button"
+              onClick={onOpen3D}
+              className="flex h-[52px] items-center justify-center gap-2 rounded-[2px] border border-[#EAA422]/80 bg-transparent px-7 font-display text-[15px] font-medium uppercase tracking-[0.14em] text-[#EAA422] transition-colors duration-200 hover:bg-[#EAA422] hover:text-white cursor-pointer"
+            >
+              <Box size={15} strokeWidth={1.7} />
+              <span>View 3D Dishes</span>
+            </button>
+          )}
         </div>
       </motion.div>
     </section>
