@@ -1,9 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useState } from 'react'
+import { motion } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
-
-gsap.registerPlugin(ScrollTrigger)
 
 const SHOWCASE_ITEMS = [
   {
@@ -65,27 +62,7 @@ const SHOWCASE_ITEMS = [
 ]
 
 export default function BentoShowcase({ reducedMotion }) {
-  const gridRef = useRef(null)
   const [lightboxIdx, setLightboxIdx] = useState(null)
-
-  useEffect(() => {
-    if (reducedMotion || !gridRef.current) return
-    const ctx = gsap.context(() => {
-      gsap.from('.bento-item', {
-        y: 30,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: gridRef.current,
-          start: 'top 80%',
-          once: true,
-        },
-      })
-    }, gridRef)
-    return () => ctx.revert()
-  }, [reducedMotion])
 
   useEffect(() => {
     const onKey = (e) => {
@@ -142,10 +119,7 @@ export default function BentoShowcase({ reducedMotion }) {
           </p>
         </div>
 
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12"
-        >
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
           {SHOWCASE_ITEMS.map((item, idx) => (
             <button
               key={item.src}
@@ -156,11 +130,15 @@ export default function BentoShowcase({ reducedMotion }) {
               className={`bento-card bento-item group overflow-hidden rounded-2xl text-left cursor-pointer ${item.span}`}
             >
               <div className={`relative w-full overflow-hidden ${item.aspect} min-h-[240px]`}>
-                <img
+                <motion.img
                   src={item.src}
                   alt={item.title}
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  initial={reducedMotion ? { scale: 1 } : { scale: 1.06 }}
+                  whileInView={{ scale: 1 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="h-full w-full object-cover will-change-transform group-hover:scale-105"
                 />
                 <div
                   className="pointer-events-none absolute inset-0"
@@ -169,14 +147,20 @@ export default function BentoShowcase({ reducedMotion }) {
                       'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.48) 34%, rgba(0,0,0,0) 58%)',
                   }}
                 />
-                <div className="absolute right-0 bottom-0 left-0 p-6">
-                  <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.2em] text-[#D4A24C]">
+                <motion.div
+                  initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                  className="absolute right-0 bottom-0 left-0 p-6"
+                >
+                  <span className="font-display text-[12px] font-medium uppercase tracking-[0.18em] text-[#D4A24C]">
                     {item.meta}
                   </span>
-                  <h3 className="mt-1 font-display text-[22px] font-semibold text-white">
+                  <h3 className="mt-1 font-display text-[24px] font-semibold uppercase tracking-[0.03em] text-white">
                     {item.title}
                   </h3>
-                </div>
+                </motion.div>
               </div>
             </button>
           ))}

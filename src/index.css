@@ -1,17 +1,12 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --color-obsidian: #121210;
-  --color-surface: rgba(255, 255, 255, 0.04);
-  --color-border-subtle: rgba(255, 255, 255, 0.09);
-  --color-ink: #F5F5F7;
-  --color-ink-muted: #9CA3AF;
-  --color-accent: #1B75BC;
-  --color-gold: #EAA422;
+  --color-gold: #D4A24C;
+  --color-amber-deep: #C97A2B;
+  --color-cream: #F4F2EE;
 }
 
 @layer base {
@@ -29,18 +24,13 @@
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.03em;
-  }
-
-  .font-mono-label {
-    font-family: var(--font-mono);
   }
 }
 
-/* Cursor-tracking border glow for Bento Showcase cards */
+/* Cursor-tracking border glow for showcase cards */
 .bento-card {
   position: relative;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.09);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease;
 }
@@ -52,7 +42,7 @@
   border-radius: inherit;
   padding: 1px;
   background: radial-gradient(
-    340px circle at var(--mx, 50%) var(--my, 50%),
+    320px circle at var(--mx, 50%) var(--my, 50%),
     rgba(212, 162, 76, 0.55),
     transparent 65%
   );
@@ -71,6 +61,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .bento-card {
     transition: border-color 200ms ease;
   }
