@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer
       id="visit"
-      className="relative z-10 w-full border-y-[10px] border-[#1B75BC] bg-[#80440F]/95 px-6 pt-24 pb-12 backdrop-blur-md lg:px-12"
+      className="relative z-10 w-full border-t border-[#D4A24C]/40 bg-[#1B130C] px-6 pt-24 pb-12 lg:px-12"
     >
       <div className="mx-auto max-w-[1380px]">
         {/* Closing CTA */}
@@ -24,7 +24,7 @@ export default function Footer() {
             href={TOAST_MENU_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-[56px] items-center gap-2.5 rounded-full bg-[#1B75BC] px-9 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#15629E]"
+            className="inline-flex h-[56px] items-center gap-2.5 rounded-full bg-[#D4A24C] px-9 text-[14px] font-semibold text-[#121210] transition-colors duration-200 hover:bg-[#e0b260]"
           >
             <span>Order Online</span>
             <ArrowUpRight size={18} />

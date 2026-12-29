@@ -10,7 +10,7 @@ const STEPS = [
     title: 'Aromatic Thai Craft',
     description:
       'Small-batch red, green, and panang curries simmered with coconut milk, galangal, Thai basil, and crisp garden heat.',
-    spec: 'WOK & CURRY KITCHEN',
+    spec: 'THAI CURRY BOWL',
   },
   {
     index: '02',
@@ -24,7 +24,7 @@ const STEPS = [
     title: 'Bold Brewed Balance',
     description:
       'Strong Thai coffee and layered iced Thai tea paired with attentive hospitality for dine-in evenings or effortless takeout.',
-    spec: 'JOHNSTON · SUITE #100',
+    spec: 'ICED THAI TEA',
   },
 ]
 
@@ -59,15 +59,15 @@ export default function PinnedWalkthrough({ reducedMotion }) {
           {STEPS.map((step) => (
             <div
               key={step.index}
-              className="rounded-2xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-xl"
+              className="rounded-2xl border border-[#D4A24C]/30 bg-[#101216]/84 p-8 backdrop-blur-xl"
             >
-              <span className="font-mono-label text-[11px] tracking-[0.2em] text-[#1B75BC]">
+              <span className="font-mono-label text-[11px] tracking-[0.2em] text-[#D4A24C]">
                 {step.index} / {step.spec}
               </span>
-              <h2 className="mt-4 font-display text-[28px] font-semibold text-[#121210]">
+              <h2 className="mt-4 font-display text-[28px] font-semibold text-[#F5F5F7]">
                 {step.title}
               </h2>
-              <p className="mt-3 text-[15px] leading-[1.65] text-[#484D56]">
+              <p className="mt-3 text-[15px] leading-[1.65] text-[#D1D5DB]">
                 {step.description}
               </p>
             </div>
@@ -86,34 +86,34 @@ export default function PinnedWalkthrough({ reducedMotion }) {
       className="relative z-10 h-[250vh] w-full"
     >
       <div className="sticky top-0 flex h-screen w-full items-center px-6 lg:px-12">
-        <div className="mx-auto flex w-full max-w-[1380px] flex-col items-start justify-between gap-10 lg:flex-row lg:items-end">
-          {/* Active Glassmorphic Callout in OG Cream/Blue/Gold theme */}
-          <div className="w-full max-w-[440px] rounded-2xl border border-[#D5DCE2]/80 bg-[#F4F2EE]/88 p-8 shadow-[0_24px_60px_rgba(0,0,0,0.28)] backdrop-blur-2xl sm:p-10">
-            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#1B75BC]">
+        <div className="mx-auto flex w-full max-w-[1380px] flex-col items-start justify-between gap-10 lg:items-start">
+          {/* Dark translucent glass callout anchored left so the 3D dish breathes on the right */}
+          <div className="w-full max-w-[440px] rounded-2xl border border-[#D4A24C]/30 bg-[#101216]/84 p-8 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-10">
+            <span className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#D4A24C]">
               {current.index} / {current.spec}
             </span>
-            <h2 className="mt-4 font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.06] font-semibold text-[#121210]">
+            <h2 className="mt-4 font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.06] font-semibold text-[#F5F5F7]">
               {current.title}
             </h2>
-            <p className="mt-4 text-[15px] leading-[1.7] text-[#2F2E2E]">
+            <p className="mt-4 text-[15px] leading-[1.7] text-[#D1D5DB]">
               {current.description}
             </p>
           </div>
 
-          {/* Synchronized Step Selector Progress */}
-          <div className="flex flex-row gap-3 lg:flex-col lg:items-end">
+          {/* Synchronized Warm Gold Step Indicators */}
+          <div className="flex flex-wrap gap-2.5">
             {STEPS.map((step, i) => {
               const active = i === activeIndex
               return (
                 <div
                   key={step.index}
-                  className={`flex items-center gap-3 rounded-full border px-4 py-2 transition-all duration-300 backdrop-blur-md ${
+                  className={`flex items-center gap-2.5 rounded-full border px-4 py-2 transition-all duration-300 backdrop-blur-md ${
                     active
-                      ? 'border-[#EAA422] bg-[#EAA422] text-white'
-                      : 'border-white/20 bg-white/[0.06] text-[#D1D5DB]'
+                      ? 'border-[#D4A24C] bg-[#D4A24C] text-[#121210]'
+                      : 'border-white/15 bg-[#101216]/70 text-[#D1D5DB]'
                   }`}
                 >
-                  <span className="font-mono-label text-[11px]">{step.index}</span>
+                  <span className="font-mono-label text-[11px] font-medium">{step.index}</span>
                   <span className="hidden sm:inline text-[12px] font-medium">
                     {step.title}
                   </span>

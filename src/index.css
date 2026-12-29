@@ -53,7 +53,7 @@
   padding: 1px;
   background: radial-gradient(
     340px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(27, 117, 188, 0.65),
+    rgba(212, 162, 76, 0.55),
     transparent 65%
   );
   -webkit-mask:

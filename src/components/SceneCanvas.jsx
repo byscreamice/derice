@@ -15,6 +15,335 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t)
 }
 
+function buildCurryScene() {
+  const group = new THREE.Group()
+
+  // Warm wood coaster
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b3810, roughness: 0.72 })
+  const coaster = new THREE.Mesh(new THREE.CylinderGeometry(1.78, 1.86, 0.1, 48), woodMat)
+  coaster.position.y = -0.82
+  group.add(coaster)
+
+  // Matte charcoal ceramic lathe bowl
+  const pts = [
+    new THREE.Vector2(0, -0.78),
+    new THREE.Vector2(0.8, -0.78),
+    new THREE.Vector2(0.98, -0.62),
+    new THREE.Vector2(1.42, -0.02),
+    new THREE.Vector2(1.56, 0.54),
+    new THREE.Vector2(1.46, 0.56),
+    new THREE.Vector2(1.32, 0.04),
+    new THREE.Vector2(0.76, -0.52),
+    new THREE.Vector2(0, -0.55),
+  ]
+  const bowlMat = new THREE.MeshStandardMaterial({
+    color: 0x1c1b18,
+    roughness: 0.5,
+    metalness: 0.14,
+    side: THREE.DoubleSide,
+  })
+  group.add(new THREE.Mesh(new THREE.LatheGeometry(pts, 64), bowlMat))
+
+  // Brushed warm gold rim
+  const goldMat = new THREE.MeshStandardMaterial({
+    color: 0xd4a24c,
+    roughness: 0.3,
+    metalness: 0.78,
+  })
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.51, 0.026, 16, 72), goldMat)
+  rim.rotation.x = Math.PI / 2
+  rim.position.y = 0.55
+  group.add(rim)
+
+  // Rich glossy red-amber Thai curry broth
+  const brothMat = new THREE.MeshPhysicalMaterial({
+    color: 0xc83e14,
+    emissive: 0x3a1004,
+    emissiveIntensity: 0.25,
+    roughness: 0.12,
+    metalness: 0.04,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.08,
+  })
+  const broth = new THREE.Mesh(new THREE.CircleGeometry(1.38, 48), brothMat)
+  broth.rotation.x = -Math.PI / 2
+  broth.position.y = 0.28
+  group.add(broth)
+
+  // Coconut cream swirl
+  const creamMat = new THREE.MeshStandardMaterial({ color: 0xf7e9cf, roughness: 0.28 })
+  const swirl = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.048, 12, 48, Math.PI * 1.55), creamMat)
+  swirl.rotation.x = Math.PI / 2
+  swirl.position.y = 0.295
+  group.add(swirl)
+
+  // Thai basil leaves
+  const leafMat = new THREE.MeshStandardMaterial({
+    color: 0x2f7d32,
+    roughness: 0.42,
+    side: THREE.DoubleSide,
+  })
+  for (let i = 0; i < 7; i++) {
+    const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.21, 10, 8), leafMat)
+    leaf.scale.set(1.25, 0.16, 0.7)
+    const ang = (i / 7) * Math.PI * 2
+    leaf.position.set(Math.cos(ang) * 0.24, 0.34 + (i % 2) * 0.05, Math.sin(ang) * 0.24)
+    leaf.rotation.set(0.22 * (i % 2 ? 1 : -1), ang, 0.12)
+    group.add(leaf)
+  }
+
+  // Sliced red chili rings
+  const chiliMat = new THREE.MeshStandardMaterial({ color: 0xd9261c, roughness: 0.22 })
+  for (let i = 0; i < 6; i++) {
+    const chili = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.024, 8, 16), chiliMat)
+    chili.rotation.x = Math.PI / 2
+    chili.position.set(-0.55 + i * 0.24, 0.31, 0.45 - (i % 3) * 0.34)
+    group.add(chili)
+  }
+
+  // Resting cream ceramic soup spoon
+  const spoonMat = new THREE.MeshStandardMaterial({ color: 0xf4eee6, roughness: 0.28 })
+  const spoon = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.045, 1.38), spoonMat)
+  spoon.position.set(0.9, 0.56, 0.8)
+  spoon.rotation.set(0.32, 0.5, 0)
+  group.add(spoon)
+
+  // Soft rising translucent steam wisps (not glowing dots)
+  const steamGroup = new THREE.Group()
+  const steamPuffs = []
+  for (let i = 0; i < 12; i++) {
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0xf4efe6,
+      transparent: true,
+      opacity: 0.09,
+      depthWrite: false,
+    })
+    const puff = new THREE.Mesh(new THREE.SphereGeometry(0.26 + (i % 3) * 0.1, 10, 10), mat)
+    puff.position.set(
+      (Math.random() - 0.5) * 1.15,
+      0.45 + Math.random() * 1.45,
+      (Math.random() - 0.5) * 1.15
+    )
+    puff.userData = {
+      speed: 0.38 + Math.random() * 0.25,
+      phase: Math.random() * Math.PI * 2,
+      baseX: puff.position.x,
+    }
+    steamGroup.add(puff)
+    steamPuffs.push(puff)
+  }
+  group.add(steamGroup)
+
+  return {
+    group,
+    animate: (t, dt) => {
+      for (const p of steamPuffs) {
+        p.position.y += p.userData.speed * dt
+        p.position.x = p.userData.baseX + Math.sin(t * 1.1 + p.userData.phase) * 0.14
+        const life = (p.position.y - 0.45) / 1.9
+        if (life > 1) {
+          p.position.y = 0.45
+          p.material.opacity = 0
+        } else {
+          p.material.opacity = Math.sin(life * Math.PI) * 0.1
+          const s = 0.7 + life * 1.1
+          p.scale.set(s, s, s)
+        }
+      }
+    },
+  }
+}
+
+function buildSushiScene() {
+  const group = new THREE.Group()
+
+  // Dark chamfered slate platter
+  const slateMat = new THREE.MeshStandardMaterial({ color: 0x1e2024, roughness: 0.85, metalness: 0.08 })
+  const slate = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.2, 2.55), slateMat)
+  slate.position.y = -0.35
+  group.add(slate)
+
+  // Warm gold front trim strip
+  const goldMat = new THREE.MeshStandardMaterial({ color: 0xd4a24c, roughness: 0.32, metalness: 0.76 })
+  const trim = new THREE.Mesh(new THREE.BoxGeometry(4.42, 0.025, 0.025), goldMat)
+  trim.position.set(0, -0.25, 1.26)
+  group.add(trim)
+
+  const riceMat = new THREE.MeshStandardMaterial({ color: 0xf4f0e8, roughness: 0.9 })
+  const salmonMat = new THREE.MeshStandardMaterial({ color: 0xf26d42, roughness: 0.24, metalness: 0.06 })
+  const tunaMat = new THREE.MeshStandardMaterial({ color: 0xb82d2d, roughness: 0.26, metalness: 0.06 })
+  const noriMat = new THREE.MeshStandardMaterial({ color: 0x1b2b1e, roughness: 0.82 })
+  const avoMat = new THREE.MeshStandardMaterial({ color: 0x6ea147, roughness: 0.55 })
+  const roeMat = new THREE.MeshStandardMaterial({ color: 0xea641c, roughness: 0.2 })
+
+  // 4 Nigiri pieces
+  const nigiri = [
+    { x: -1.35, z: -0.45, mat: salmonMat },
+    { x: -0.68, z: -0.45, mat: tunaMat },
+    { x: -1.35, z: 0.32, mat: salmonMat },
+    { x: -0.68, z: 0.32, mat: tunaMat },
+  ]
+  for (const n of nigiri) {
+    const piece = new THREE.Group()
+    const rice = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.22, 0.68), riceMat)
+    rice.position.y = 0.11
+    piece.add(rice)
+
+    const fish = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.5, 6, 12), n.mat)
+    fish.rotation.x = Math.PI / 2
+    fish.scale.set(1.2, 0.92, 0.5)
+    fish.position.y = 0.26
+    piece.add(fish)
+
+    const belt = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.24, 0.1), noriMat)
+    belt.position.y = 0.2
+    piece.add(belt)
+
+    piece.position.set(n.x, -0.25, n.z)
+    group.add(piece)
+  }
+
+  // 4 Maki rolls
+  for (let i = 0; i < 4; i++) {
+    const roll = new THREE.Group()
+    const outer = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.38, 24), noriMat)
+    outer.position.y = 0.19
+    roll.add(outer)
+    const riceRing = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.39, 24), riceMat)
+    riceRing.position.y = 0.19
+    roll.add(riceRing)
+    const fill = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.11, 0.11, 0.4, 16),
+      i % 2 === 0 ? salmonMat : avoMat
+    )
+    fill.position.y = 0.19
+    roll.add(fill)
+
+    for (let r = 0; r < 5; r++) {
+      const ang = (r / 5) * Math.PI * 2
+      const bead = new THREE.Mesh(new THREE.SphereGeometry(0.032, 8, 8), roeMat)
+      bead.position.set(Math.cos(ang) * 0.1, 0.4, Math.sin(ang) * 0.1)
+      roll.add(bead)
+    }
+
+    roll.position.set(0.35 + (i % 2) * 0.72, -0.25, i < 2 ? -0.45 : 0.28)
+    group.add(roll)
+  }
+
+  // Soy dipping dish
+  const dishMat = new THREE.MeshStandardMaterial({ color: 0x262420, roughness: 0.3, metalness: 0.2 })
+  const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.3, 0.14, 28), dishMat)
+  dish.position.set(1.68, -0.18, -0.55)
+  group.add(dish)
+  const soy = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.3, 0.3, 0.03, 24),
+    new THREE.MeshStandardMaterial({ color: 0x210d05, roughness: 0.08 })
+  )
+  soy.position.set(1.68, -0.12, -0.55)
+  group.add(soy)
+
+  // Wasabi mound
+  const wasabi = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.2, 10), avoMat)
+  wasabi.position.set(1.68, -0.15, 0.3)
+  group.add(wasabi)
+
+  // Chopsticks
+  const stickMat = new THREE.MeshStandardMaterial({ color: 0x2f1c11, roughness: 0.35 })
+  for (let s = 0; s < 2; s++) {
+    const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.032, 3.0, 12), stickMat)
+    stick.rotation.z = Math.PI / 2
+    stick.position.set(0.1, -0.16, 0.88 + s * 0.14)
+    group.add(stick)
+  }
+
+  return { group, animate: null }
+}
+
+function buildThaiTeaScene() {
+  const group = new THREE.Group()
+
+  const woodMat = new THREE.MeshStandardMaterial({ color: 0x6b3810, roughness: 0.7 })
+  const coaster = new THREE.Mesh(new THREE.CylinderGeometry(1.12, 1.18, 0.12, 36), woodMat)
+  coaster.position.y = -1.25
+  group.add(coaster)
+
+  // Crystal glass
+  const glassMat = new THREE.MeshPhysicalMaterial({
+    color: 0xffffff,
+    roughness: 0.08,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.26,
+    clearcoat: 1.0,
+    clearcoatRoughness: 0.05,
+  })
+  const glass = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.62, 2.75, 36), glassMat)
+  glass.position.y = 0.18
+  group.add(glass)
+
+  // Rich amber tea
+  const teaMat = new THREE.MeshStandardMaterial({ color: 0xc25114, roughness: 0.2 })
+  const tea = new THREE.Mesh(new THREE.CylinderGeometry(0.75, 0.56, 2.15, 32), teaMat)
+  tea.position.y = -0.05
+  group.add(tea)
+
+  // Swirling condensed milk layer
+  const milkMat = new THREE.MeshStandardMaterial({ color: 0xf8ecda, roughness: 0.3 })
+  const milkCap = new THREE.Mesh(new THREE.CylinderGeometry(0.76, 0.72, 0.3, 32), milkMat)
+  milkCap.position.y = 0.96
+  group.add(milkCap)
+
+  const swirlGroup = new THREE.Group()
+  for (let i = 0; i < 3; i++) {
+    const ribbon = new THREE.Mesh(
+      new THREE.TorusGeometry(0.66 - i * 0.04, 0.058, 10, 32, Math.PI * 1.45),
+      milkMat
+    )
+    ribbon.position.y = 0.12 + i * 0.32
+    ribbon.rotation.set(Math.PI / 2 + 0.18 * (i % 2 ? 1 : -1), i * 1.15, 0.24)
+    swirlGroup.add(ribbon)
+  }
+  group.add(swirlGroup)
+
+  // Translucent ice cubes
+  const iceMat = new THREE.MeshPhysicalMaterial({
+    color: 0xeaf6ff,
+    roughness: 0.1,
+    transparent: true,
+    opacity: 0.62,
+    clearcoat: 0.9,
+  })
+  const cubes = []
+  for (let i = 0; i < 5; i++) {
+    const cube = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.3, 0.32), iceMat)
+    const ang = (i / 5) * Math.PI * 2
+    cube.position.set(Math.cos(ang) * 0.26, 0.95 + (i % 2) * 0.14, Math.sin(ang) * 0.26)
+    cube.rotation.set(0.28 * i, 0.6 * i, 0.2)
+    cube.userData = { baseY: cube.position.y, phase: i * 1.3 }
+    group.add(cube)
+    cubes.push(cube)
+  }
+
+  // Angled bamboo straw
+  const straw = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.06, 0.06, 3.35, 16),
+    new THREE.MeshStandardMaterial({ color: 0xcaa05e, roughness: 0.55 })
+  )
+  straw.position.set(0.28, 0.85, 0)
+  straw.rotation.z = -0.2
+  group.add(straw)
+
+  return {
+    group,
+    animate: (t) => {
+      swirlGroup.rotation.y = t * 0.32
+      for (const c of cubes) {
+        c.position.y = c.userData.baseY + Math.sin(t * 1.5 + c.userData.phase) * 0.03
+      }
+    },
+  }
+}
+
 export default function SceneCanvas({ scrollProgressRef, reducedMotion }) {
   const containerRef = useRef(null)
   const [fallback, setFallback] = useState(false)
@@ -41,141 +370,43 @@ export default function SceneCanvas({ scrollProgressRef, reducedMotion }) {
     }
 
     const baseDpr = Math.min(window.devicePixelRatio || 1, 2)
-    let activeDpr = isLowPower ? 1 : baseDpr
-    renderer.setPixelRatio(activeDpr)
+    renderer.setPixelRatio(isLowPower ? 1 : baseDpr)
     renderer.setSize(window.innerWidth, window.innerHeight)
     renderer.toneMapping = THREE.ACESFilmicToneMapping
-    renderer.toneMappingExposure = 1.12
+    renderer.toneMappingExposure = 1.15
     renderer.outputColorSpace = THREE.SRGBColorSpace
     container.innerHTML = ''
     container.appendChild(renderer.domElement)
 
     const scene = new THREE.Scene()
-
-    // Procedural HDRI studio reflections via PMREMGenerator + RoomEnvironment
     const pmrem = new THREE.PMREMGenerator(renderer)
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
     scene.environment = envTex
 
-    const camera = new THREE.PerspectiveCamera(
-      36,
-      window.innerWidth / window.innerHeight,
-      0.1,
-      50
-    )
-    camera.position.set(0, 0.4, 6.2)
+    const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.1, 50)
+    camera.position.set(0, 1.35, 6.4)
 
-    // Lighting rig: cool architectural fill + warm key + single #FF6B35 ember rim
-    const hemi = new THREE.HemisphereLight(0xf5f5f7, 0x101218, 0.75)
-    scene.add(hemi)
+    // Warm studio rim lighting
+    scene.add(new THREE.HemisphereLight(0xfff5e4, 0x1a1510, 0.85))
 
-    const key = new THREE.DirectionalLight(0xfff4e6, 2.4)
-    key.position.set(5, 7, 6)
+    const key = new THREE.DirectionalLight(0xfff0d6, 2.3)
+    key.position.set(5, 7, 5)
     scene.add(key)
 
-    const coolRim = new THREE.DirectionalLight(0x88a8cc, 1.35)
-    coolRim.position.set(-6, 3, -5)
-    scene.add(coolRim)
+    const warmRim = new THREE.DirectionalLight(0xd4a24c, 1.55)
+    warmRim.position.set(-5, 3, -5)
+    scene.add(warmRim)
 
-    const emberPoint = new THREE.PointLight(0xeaa422, 2.4, 12)
-    emberPoint.position.set(1.6, 0.6, 2.4)
-    scene.add(emberPoint)
+    const stage = new THREE.Group()
+    scene.add(stage)
 
-    // Master centerpiece group
-    const monolith = new THREE.Group()
-    scene.add(monolith)
+    const curry = buildCurryScene()
+    const sushi = buildSushiScene()
+    const tea = buildThaiTeaScene()
+    stage.add(curry.group)
+    stage.add(sushi.group)
+    stage.add(tea.group)
 
-    // 1. Lathe-turned matte obsidian ceramic vessel
-    const vesselPts = [
-      new THREE.Vector2(0, -0.78),
-      new THREE.Vector2(0.76, -0.78),
-      new THREE.Vector2(0.95, -0.62),
-      new THREE.Vector2(1.38, -0.02),
-      new THREE.Vector2(1.5, 0.52),
-      new THREE.Vector2(1.4, 0.54),
-      new THREE.Vector2(1.26, 0.02),
-      new THREE.Vector2(0.72, -0.52),
-      new THREE.Vector2(0, -0.54),
-    ]
-    const vesselMat = new THREE.MeshStandardMaterial({
-      color: 0x15171c,
-      roughness: 0.38,
-      metalness: 0.28,
-      side: THREE.DoubleSide,
-    })
-    const vessel = new THREE.Mesh(new THREE.LatheGeometry(vesselPts, 72), vesselMat)
-    monolith.add(vessel)
-
-    // 2. Brushed gold rim torus matching OG dericeiowa.com accent (#EAA422)
-    const emberMat = new THREE.MeshStandardMaterial({
-      color: 0xeaa422,
-      emissive: 0x000000,
-      emissiveIntensity: 0,
-      roughness: 0.28,
-      metalness: 0.82,
-    })
-    const rimTorus = new THREE.Mesh(new THREE.TorusGeometry(1.45, 0.028, 20, 96), emberMat)
-    rimTorus.rotation.x = Math.PI / 2
-    rimTorus.position.y = 0.53
-    monolith.add(rimTorus)
-
-    // 3. Glossy inner broth disc with subtle cobalt-slate sheen
-    const coreMat = new THREE.MeshPhysicalMaterial({
-      color: 0x1e2c3a,
-      emissive: 0x000000,
-      emissiveIntensity: 0,
-      roughness: 0.1,
-      metalness: 0.2,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.05,
-    })
-    const coreDisc = new THREE.Mesh(new THREE.CircleGeometry(1.33, 64), coreMat)
-    coreDisc.rotation.x = -Math.PI / 2
-    coreDisc.position.y = 0.24
-    monolith.add(coreDisc)
-
-    // 4. Two sculptural orbiting refractive glass rings
-    const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
-      roughness: 0.08,
-      metalness: 0.05,
-      transmission: isLowPower ? 0 : 0.72,
-      thickness: 0.45,
-      ior: 1.48,
-      transparent: true,
-      opacity: isLowPower ? 0.35 : 0.92,
-      clearcoat: 1.0,
-      clearcoatRoughness: 0.04,
-    })
-
-    const ringOuter = new THREE.Mesh(new THREE.TorusGeometry(2.05, 0.065, 24, 96), glassMat)
-    ringOuter.rotation.set(Math.PI / 3.1, 0.25, 0)
-    monolith.add(ringOuter)
-
-    const ringInner = new THREE.Mesh(new THREE.TorusGeometry(1.78, 0.03, 18, 84), glassMat)
-    ringInner.rotation.set(-Math.PI / 2.6, -0.4, 0.3)
-    monolith.add(ringInner)
-
-    // 5. Suspended chamfered obsidian slate bar orbiting beneath
-    const slateMat = new THREE.MeshStandardMaterial({
-      color: 0x1e2128,
-      roughness: 0.45,
-      metalness: 0.52,
-    })
-    const slateBar = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.07, 0.78), slateMat)
-    slateBar.position.set(0, -1.08, 0)
-    slateBar.rotation.set(0.08, -0.35, -0.05)
-    monolith.add(slateBar)
-
-    const slateTrim = new THREE.Mesh(new THREE.BoxGeometry(2.62, 0.015, 0.015), emberMat)
-    slateTrim.position.set(0, 0.038, 0.39)
-    slateBar.add(slateTrim)
-
-    // Removed glowing floating particles for a clean, dot-free studio silhouette
-    const pGeo = null
-    const pMat = null
-
-    // Smooth pointer parallax state
     const targetMouse = { x: 0, y: 0 }
     const mouse = { x: 0, y: 0 }
     const onPointerMove = (e) => {
@@ -185,17 +416,12 @@ export default function SceneCanvas({ scrollProgressRef, reducedMotion }) {
     window.addEventListener('pointermove', onPointerMove, { passive: true })
 
     const onResize = () => {
-      const w = window.innerWidth
-      const h = window.innerHeight
-      camera.aspect = w / h
+      camera.aspect = window.innerWidth / window.innerHeight
       camera.updateProjectionMatrix()
-      renderer.setSize(w, h)
+      renderer.setSize(window.innerWidth, window.innerHeight)
     }
     window.addEventListener('resize', onResize)
 
-    // Lightweight adaptive performance monitor
-    let frameTimes = []
-    let lastPerfCheck = performance.now()
     let lastNow = performance.now()
     let rafId
 
@@ -203,79 +429,55 @@ export default function SceneCanvas({ scrollProgressRef, reducedMotion }) {
       rafId = requestAnimationFrame(renderLoop)
       const dt = Math.min((now - lastNow) / 1000, 0.05)
       lastNow = now
-
-      if (!isLowPower && !reducedMotion) {
-        frameTimes.push(dt)
-        if (now - lastPerfCheck > 2000 && frameTimes.length > 20) {
-          const avg = frameTimes.reduce((a, b) => a + b, 0) / frameTimes.length
-          if (avg > 0.028 && activeDpr > 1) {
-            activeDpr = Math.max(1, activeDpr - 0.25)
-            renderer.setPixelRatio(activeDpr)
-          }
-          frameTimes = []
-          lastPerfCheck = now
-        }
-      }
+      const tSec = now * 0.001
 
       const p = clamp01(scrollProgressRef?.current ?? 0)
       const isDesktop = window.innerWidth >= 1024
 
-      // Keyframe timeline synced to page scroll progress (0 -> 1)
-      const tWalk = smoothstep(0.14, 0.3, p)
-      const tShowcase = smoothstep(0.56, 0.72, p)
-      const tFooter = smoothstep(0.84, 0.98, p)
+      // Keep 3D dish cleanly in the RIGHT column on desktop so it never fights left text
+      const targetX = isDesktop ? 1.85 : 0
+      const targetY = isDesktop ? 0.05 : -1.05
+      stage.position.x = lerp(stage.position.x, targetX, 0.08)
+      stage.position.y = lerp(stage.position.y, targetY, 0.08)
 
-      const heroX = isDesktop ? 1.45 : 0
-      let targetX = lerp(heroX, 0, tWalk)
-      targetX = lerp(targetX, isDesktop ? -1.4 : 0, tShowcase)
-      targetX = lerp(targetX, 0, tFooter)
+      // Smoothly switch visible food model per chapter:
+      // Hero + 01 (0.00–0.32): Curry Bowl
+      // 02 (0.32–0.47): Sushi Slate Platter
+      // 03 (0.47–0.65): Iced Thai Tea
+      const wCurry = 1 - smoothstep(0.28, 0.34, p)
+      const wSushi = smoothstep(0.28, 0.34, p) * (1 - smoothstep(0.45, 0.51, p))
+      const wTea = smoothstep(0.45, 0.51, p)
 
-      let targetY = lerp(0.05, 0.0, tWalk)
-      targetY = lerp(targetY, 0.35, tShowcase)
-      targetY = lerp(targetY, -0.55, tFooter)
+      curry.group.scale.setScalar(Math.max(0.001, wCurry))
+      curry.group.visible = wCurry > 0.02
 
-      let targetZ = lerp(isDesktop ? 5.9 : 7.4, 5.2, tWalk)
-      targetZ = lerp(targetZ, 7.6, tShowcase)
-      targetZ = lerp(targetZ, 6.2, tFooter)
+      sushi.group.scale.setScalar(Math.max(0.001, wSushi))
+      sushi.group.visible = wSushi > 0.02
 
-      // Smooth damped mouse parallax
+      tea.group.scale.setScalar(Math.max(0.001, wTea))
+      tea.group.visible = wTea > 0.02
+
+      // Gently fade entire 3D canvas to 0 once chapter 03 finishes (never behind Gallery header!)
+      const fadeOut = 1 - smoothstep(0.54, 0.62, p)
+      renderer.domElement.style.opacity = String(fadeOut)
+
+      // Smooth damped mouse parallax + gentle slow orbit
       mouse.x = lerp(mouse.x, reducedMotion ? 0 : targetMouse.x, 0.06)
       mouse.y = lerp(mouse.y, reducedMotion ? 0 : targetMouse.y, 0.06)
 
-      monolith.position.x = lerp(monolith.position.x, targetX, 0.08)
-      monolith.position.y = lerp(monolith.position.y, targetY, 0.08)
-      camera.position.z = lerp(camera.position.z, targetZ, 0.07)
-      camera.position.x = lerp(camera.position.x, mouse.x * 0.45, 0.05)
-      camera.position.y = lerp(camera.position.y, 0.45 + mouse.y * 0.25, 0.05)
-      camera.lookAt(monolith.position.x * 0.35, monolith.position.y * 0.25, 0)
-
-      // Scroll-driven sculptural rotation & ring expansion
-      const rotBase = reducedMotion ? 0.45 : p * Math.PI * 2.2
-      const tSec = now * 0.001
-      monolith.rotation.y = lerp(
-        monolith.rotation.y,
-        rotBase + mouse.x * 0.22 + (reducedMotion ? 0 : tSec * 0.14),
-        0.08
+      stage.rotation.y = lerp(
+        stage.rotation.y,
+        mouse.x * 0.25 + (reducedMotion ? 0.3 : tSec * 0.22 + p * Math.PI * 1.4),
+        0.07
       )
-      monolith.rotation.x = lerp(
-        monolith.rotation.x,
-        0.26 + Math.sin(p * Math.PI) * 0.38 - mouse.y * 0.18,
-        0.08
-      )
+      stage.rotation.x = lerp(stage.rotation.x, 0.14 - mouse.y * 0.12, 0.07)
 
-      const ringSpread = 1 + tWalk * 0.14 - tShowcase * 0.12
-      ringOuter.scale.setScalar(ringSpread)
-      ringInner.scale.setScalar(1 + tWalk * 0.08)
+      camera.lookAt(stage.position.x * 0.35, stage.position.y * 0.2, 0)
+
       if (!reducedMotion) {
-        ringOuter.rotation.z = tSec * 0.18 + p * 2.1
-        ringInner.rotation.y = -tSec * 0.22 - p * 1.8
+        if (curry.group.visible) curry.animate(tSec, dt)
+        if (tea.group.visible) tea.animate(tSec, dt)
       }
-
-      // Clean non-glowing metallic gold rim response
-      emberMat.metalness = 0.78 + tWalk * 0.16
-
-      // Gently fade the 3D background out while scrolling across the Showcase food photography
-      renderer.domElement.style.opacity = String(1 - tShowcase * 0.92)
 
       renderer.render(scene, camera)
     }

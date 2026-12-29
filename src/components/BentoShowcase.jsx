@@ -129,7 +129,7 @@ export default function BentoShowcase({ reducedMotion }) {
       <div className="mx-auto max-w-[1380px]">
         <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#EAA422]">
+            <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#D4A24C]">
               Showcase
             </p>
             <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.75rem)] leading-[1] font-bold text-[#F5F5F7]">
@@ -170,7 +170,7 @@ export default function BentoShowcase({ reducedMotion }) {
                   }}
                 />
                 <div className="absolute right-0 bottom-0 left-0 p-6">
-                  <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.2em] text-[#92BADC]">
+                  <span className="font-mono-label text-[11px] font-medium uppercase tracking-[0.2em] text-[#D4A24C]">
                     {item.meta}
                   </span>
                   <h3 className="mt-1 font-display text-[22px] font-semibold text-white">
@@ -196,7 +196,7 @@ export default function BentoShowcase({ reducedMotion }) {
             type="button"
             onClick={() => setLightboxIdx(null)}
             aria-label="Close image"
-            className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#F5F5F7] hover:border-[#1B75BC] cursor-pointer"
+            className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#F5F5F7] hover:border-[#D4A24C] cursor-pointer"
           >
             <X size={20} />
           </button>
@@ -208,7 +208,7 @@ export default function BentoShowcase({ reducedMotion }) {
               setLightboxIdx((p) => (p - 1 + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length)
             }}
             aria-label="Previous image"
-            className="absolute left-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#F5F5F7] hover:border-[#1B75BC] cursor-pointer"
+            className="absolute left-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#F5F5F7] hover:border-[#D4A24C] cursor-pointer"
           >
             <ChevronLeft size={20} />
           </button>
@@ -234,7 +234,7 @@ export default function BentoShowcase({ reducedMotion }) {
               setLightboxIdx((p) => (p + 1) % SHOWCASE_ITEMS.length)
             }}
             aria-label="Next image"
-            className="absolute right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#F5F5F7] hover:border-[#1B75BC] cursor-pointer"
+            className="absolute right-6 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-[#F5F5F7] hover:border-[#D4A24C] cursor-pointer"
           >
             <ChevronRight size={20} />
           </button>
