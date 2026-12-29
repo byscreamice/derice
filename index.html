@@ -2,6 +2,11 @@
 <html lang="en" class="scroll-smooth">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; frame-src https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>De Rice Iowa | Thai &amp; Japanese Cuisine in Johnston, Iowa</title>
     <meta
@@ -15,7 +20,7 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#121210] text-[#F5F5F7] antialiased selection:bg-[#D4A24C] selection:text-[#121210]">
+  <body class="bg-[#121210] text-[#F5F5F7] antialiased selection:bg-[#EAA422] selection:text-[#121210]">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

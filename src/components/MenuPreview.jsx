@@ -105,7 +105,7 @@ export default function MenuPreview({ reducedMotion }) {
                   aria-selected={active}
                   onClick={() => setActiveId(tab.id)}
                   className={`relative pb-2.5 font-display text-[16px] font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer ${
-                    active ? 'text-[#D4A24C]' : 'text-[#9CA3AF] hover:text-white'
+                    active ? 'text-[#EAA422]' : 'text-[#9CA3AF] hover:text-white'
                   }`}
                 >
                   {tab.label}
@@ -113,7 +113,7 @@ export default function MenuPreview({ reducedMotion }) {
                     <motion.span
                       layoutId="menu-tab-underline"
                       transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#D4A24C]"
+                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#EAA422]"
                     />
                   )}
                 </button>
@@ -160,7 +160,7 @@ export default function MenuPreview({ reducedMotion }) {
             href={TOAST_MENU_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#D4A24C] px-7 font-display text-[14px] font-semibold uppercase tracking-[0.12em] text-[#121210] transition-colors hover:bg-[#e0b260]"
+            className="inline-flex h-12 items-center gap-2 rounded-full bg-[#1B75BC] px-7 font-display text-[14px] font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-[#15629E]"
           >
             <span>Order Online</span>
             <ArrowUpRight size={16} strokeWidth={2} />

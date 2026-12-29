@@ -81,25 +81,25 @@ export default function Navbar() {
         <nav className="hidden md:flex items-center gap-8" aria-label="Primary navigation">
           <a
             href="#story"
-            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#D4A24C]"
+            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#EAA422]"
           >
             Our Story
           </a>
           <a
             href="#menu-preview"
-            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#D4A24C]"
+            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#EAA422]"
           >
             Menu
           </a>
           <a
             href="#showcase"
-            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#D4A24C]"
+            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#EAA422]"
           >
             Gallery
           </a>
           <a
             href="#visit"
-            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#D4A24C]"
+            className="font-display text-[14px] font-medium uppercase tracking-[0.1em] text-[#D1D5DB] transition-colors hover:text-[#EAA422]"
           >
             Hours
           </a>
@@ -127,7 +127,7 @@ export default function Navbar() {
             href={TOAST_MENU_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`flex items-center justify-center rounded-full bg-[#D4A24C] font-display font-semibold uppercase tracking-[0.1em] text-[#121210] transition-all duration-200 hover:bg-[#e0b260] ${
+            className={`flex items-center justify-center rounded-full bg-[#1B75BC] font-display font-semibold uppercase tracking-[0.1em] text-white transition-all duration-200 hover:bg-[#15629E] ${
               compact ? 'h-9 px-4 text-[13px]' : 'h-10 px-5 text-[14px]'
             }`}
           >

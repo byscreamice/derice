@@ -61,7 +61,7 @@ export default function HeroSection({ reducedMotion }) {
       />
 
       <div className="relative mx-auto flex w-full max-w-[1380px] flex-col items-start">
-        <p className="hero-fade font-mono-label mb-6 text-[11px] uppercase tracking-[0.22em] text-[#D4A24C]">
+        <p className="hero-fade font-display mb-5 text-[14px] font-medium uppercase tracking-[0.28em] text-[#92BADC]">
           Johnston, Iowa · Thai &amp; Japanese Cuisine
         </p>
 
@@ -87,7 +87,7 @@ export default function HeroSection({ reducedMotion }) {
             rel="noopener noreferrer"
             onMouseMove={onCtaMove}
             onMouseLeave={onCtaLeave}
-            className="inline-flex h-[54px] items-center gap-2.5 rounded-full bg-[#D4A24C] px-8 text-[14px] font-semibold text-[#121210] transition-[transform,background-color] duration-200 ease-out hover:bg-[#e0b260]"
+            className="inline-flex h-[54px] items-center gap-2.5 rounded-full bg-[#1B75BC] px-8 font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-white transition-[transform,background-color] duration-200 ease-out hover:bg-[#15629E]"
           >
             <span>Order Online</span>
             <ArrowUpRight size={17} strokeWidth={2} />

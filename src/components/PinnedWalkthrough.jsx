@@ -57,7 +57,7 @@ function ChapterBand({ chapter, reducedMotion }) {
 
       <div className="relative z-10 mx-auto w-full max-w-[1380px] pl-6 lg:pl-12">
         <div className="w-full max-w-[480px] rounded-2xl border border-[#D4A24C]/28 bg-[#101216]/84 p-8 backdrop-blur-md sm:p-10">
-          <span className="font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-[#D4A24C]">
+          <span className="font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-[#92BADC]">
             {chapter.index}
           </span>
           <h2 className="mt-3 font-display text-[clamp(2rem,3.4vw,2.75rem)] leading-[1.04] font-semibold uppercase tracking-[0.03em] text-[#F5F5F7]">
