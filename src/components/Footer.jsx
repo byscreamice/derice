@@ -9,8 +9,8 @@ export default function Footer() {
         backgroundPosition: 'center',
       }}
     >
-      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-10 px-6 py-14 md:flex-row md:items-center lg:px-16">
-        {/* Clean De Rice Wordmark Crest */}
+      <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-10 px-6 py-14 md:flex-row md:items-center lg:px-16">
+        {/* Wordmark Crest */}
         <a href="#home" className="flex items-center gap-3.5">
           <img
             src="./images/derice/hero-emblem.png"
@@ -18,18 +18,18 @@ export default function Footer() {
             className="h-12 w-12 object-contain"
           />
           <div className="flex flex-col leading-none">
-            <span className="font-display text-[28px] font-semibold tracking-[0.08em] text-white">
+            <span className="font-display text-[30px] font-bold uppercase tracking-[0.06em] text-white">
               DE RICE
             </span>
-            <span className="mt-1 text-[10px] font-medium tracking-[0.22em] text-[#EAA422]">
-              THAI &amp; JAPANESE CUISINE
+            <span className="mt-1 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#EAA422]">
+              Thai &amp; Japanese Cuisine
             </span>
           </div>
         </a>
 
         {/* Contact Details */}
         <div className="flex flex-col gap-1.5 text-[14px] leading-[24px] text-white md:text-right">
-          <span>8460 Birchwood Ct, Suie#100, Johnston, Iowa 50131</span>
+          <span>8460 Birchwood Ct, Suite #100, Johnston, Iowa 50131</span>
           <a href="tel:+1-515-635-0682" className="hover:underline">
             Tel: 515-635-0682
           </a>
@@ -39,11 +39,11 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Credits Bar */}
+      {/* Minimal Copyright Bar */}
       <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-2 px-6 py-5 text-[12px] text-[#F2E6DA] sm:flex-row lg:px-16">
-          <span>© 2020 Dericeiowa.com Designed by NuchDesigns.com</span>
-          <div className="flex items-center gap-6">
+        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-3 px-6 py-5 text-[13px] text-[#F2E6DA] sm:flex-row lg:px-16">
+          <span>© 2026 Dericeiowa.com</span>
+          <div className="flex items-center gap-6 font-display text-[13px] uppercase tracking-[0.1em]">
             <a href="#our-story" className="hover:text-white">Our Story</a>
             <a
               href="https://www.toasttab.com/derice-iowa"

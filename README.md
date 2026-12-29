@@ -1,23 +1,17 @@
 # De Rice — Thai & Japanese Cuisine (dericeiowa.com)
 
-Redesigned website for **De Rice** in Johnston, Iowa (`dericeiowa.com`), built with **React**, **Vite**, **Tailwind CSS v4**, **Framer Motion**, and an optional **Genie 4 (`models/genie-4`)** live interactive virtual walkthrough using `@google/genai` WebRTC.
+Clean, modern redesign of **De Rice** in Johnston, Iowa (`dericeiowa.com`), built with **React**, **Vite**, **Tailwind CSS v4**, and **Framer Motion**.
 
-## Highlights
-- **Every Original Photo:** Bundles all 39 unique images, logos, textures, interior photos, storefront photos, and food photography directly from `dericeiowa.com` and `/our-gallery` under `public/images/derice/`.
-- **Clean, Badge-Free Editorial Design:** Preserves the original site's section order, color sequence (`#FFFFFF` nav → dark photo hero → `#F4F2EE` Our Story → `#1B75BC` / `#FFFFFF` / `#1B75BC` feature cards → full Gallery → dark virtual tour → `#484D56` / `#80440F` / `#F4EEE6` Opening Hours → `#1B75BC` Contact Us & Map → `#80440F` Footer), navigation links, ToastTab menu/order URL, hours, and contact facts.
-- **Interactive Virtual Tour (`models/genie-4`):** Uses `@google/genai` Live Interactions over WebRTC with ephemeral server-minted auth tokens (`api/genie-session.js`), `WASD`/arrow key controls, mid-session scene steering, and explicit `session.complete()` cleanup. Gracefully falls back to a smooth real-photo walkthrough when `GEMINI_API_KEY` is not set.
+## Design & UX Highlights
+- **Logo-Matched Typography:** Uses **Oswald** (bold condensed uppercase grotesque matching the `DE RICE` logo wordmark) paired with **DM Sans** for clean, readable body copy.
+- **Original Color Sequence & Photography:** Preserves the exact `dericeiowa.com` palette (`#FFFFFF` nav, darkened photo hero, `#F4F2EE` Our Story, `#1B75BC` / `#FFFFFF` / `#1B75BC` feature cards over spice backdrop, `#F4F2EE` Gallery, `#484D56` / `#80440F` / `#F4EEE6` Opening Hours, `#1B75BC` Seigaiha Contact Us & Google Map, `#80440F` Footer with `#1B75BC` trim) and bundles all 39 unique images directly under `public/images/derice/`.
+- **Refined Navigation & Hero:** Exposes core navigation links (`Our Story`, `Menu`, `Gallery`, `Contact Us`) plus `Order Online` directly on desktop; crisp straight hero edge, redundant emblem and carousel chrome removed, solid `#1B75BC` **Our Menu** button paired with a transparent ghost **Call Now!** button.
+- **Curated Gallery & Clear Copy:** Shows 9 standout photos initially with a **View All Photos (29)** toggle and category filters (`All`, `Thai Cuisine`, `Sushi & Sashimi`, `Interior`). Includes tightened, natural Our Story copy, fixed address (`Suite #100`), top-aligned contact form labels, and updated `© 2026 Dericeiowa.com` footer.
 
 ## Local Development
 ```bash
 npm install
 npm run dev
-```
-
-To enable live interactive Genie 4 WebRTC streaming locally (paid-tier Gemini API key):
-```bash
-cp .env.example .env.local
-# Add your GEMINI_API_KEY to .env.local
-GEMINI_API_KEY=your_key npm run dev
 ```
 
 ## Production Build

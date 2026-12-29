@@ -5,20 +5,20 @@ const EASE = [0.22, 1, 0.36, 1]
 
 const SCHEDULE = [
   {
-    day: 'Monday-Thursday',
-    times: ['LUNCH: 11 AM - 2 PM', 'DINNER: 5 PM - 9 PM'],
+    day: 'Monday–Thursday',
+    times: ['Lunch: 11 AM – 2 PM', 'Dinner: 5 PM – 9 PM'],
   },
   {
     day: 'Friday',
-    times: ['LUNCH: 11 AM - 2 PM', 'DINNER: 5 PM - 10 PM'],
+    times: ['Lunch: 11 AM – 2 PM', 'Dinner: 5 PM – 10 PM'],
   },
   {
     day: 'Saturday',
-    times: ['12 PM - 10 PM'],
+    times: ['12 PM – 10 PM'],
   },
   {
     day: 'Sunday',
-    times: ['12 PM - 9 PM'],
+    times: ['12 PM – 9 PM'],
   },
 ]
 
@@ -36,9 +36,8 @@ export default function OpeningHoursSection() {
         backgroundPosition: 'center',
       }}
     >
-      {/* Original warm wood-grain frame with cobalt blue accent */}
       <div
-        className="mx-auto max-w-[1440px] rounded-[4px] border-t-4 border-[#1B75BC] p-3.5 sm:p-5 shadow-[0_24px_64px_rgba(0,0,0,0.35)]"
+        className="mx-auto max-w-[1280px] rounded-[2px] border-t-4 border-[#1B75BC] p-3.5 sm:p-5 shadow-[0_24px_64px_rgba(0,0,0,0.35)]"
         style={{
           backgroundImage:
             'linear-gradient(rgba(128,68,15,0.58), rgba(128,68,15,0.58)), url("./images/derice/bg-wood.jpg")',
@@ -46,13 +45,13 @@ export default function OpeningHoursSection() {
           backgroundPosition: 'center',
         }}
       >
-        <div className="flex flex-col items-start gap-12 rounded-[2px] bg-[#F4EEE6]/95 p-8 sm:p-12 lg:flex-row lg:gap-18 lg:p-16">
-          {/* Sticky Left Column */}
-          <div className="flex w-full flex-col gap-5 lg:sticky lg:top-28 lg:w-[400px] lg:shrink-0">
-            <h2 className="font-display text-[46px] leading-[1.04] font-medium tracking-[0.01em] text-black sm:text-[56px]">
-              OPENING HOURS
+        <div className="flex flex-col items-start gap-12 rounded-[2px] bg-[#F4EEE6]/95 p-8 sm:p-12 lg:flex-row lg:gap-16 lg:p-16">
+          {/* Left Sticky Column */}
+          <div className="flex w-full flex-col gap-5 lg:sticky lg:top-28 lg:w-[380px] lg:shrink-0">
+            <h2 className="font-display text-[48px] leading-[1] font-semibold uppercase tracking-[0.04em] text-black sm:text-[56px]">
+              Opening Hours
             </h2>
-            <svg width="84" height="16" viewBox="47.499 83.002 105.003 33.999" fill="none" aria-hidden="true">
+            <svg width="76" height="14" viewBox="47.499 83.002 105.003 33.999" fill="none" aria-hidden="true">
               <path d="M51 90c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#C52D27" strokeWidth="4" strokeLinecap="round" />
               <path d="M51 102c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#C52D27" strokeWidth="4" strokeLinecap="round" />
             </svg>
@@ -62,9 +61,9 @@ export default function OpeningHoursSection() {
                 whileHover={shouldReduceMotion ? undefined : { y: -1 }}
                 whileTap={{ scale: 0.98 }}
                 transition={{ duration: 0.18, ease: EASE }}
-                className="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-[2px] bg-[#C52D27] px-8 text-[13px] font-semibold tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#ad2621]"
+                className="inline-flex h-[50px] items-center justify-center gap-2.5 rounded-[2px] bg-[#C52D27] px-8 font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-white transition-colors duration-200 hover:bg-[#ad2621]"
               >
-                <Phone size={14} strokeWidth={1.6} />
+                <Phone size={15} strokeWidth={1.6} />
                 <span>Call Now!</span>
               </motion.a>
               <a
@@ -93,7 +92,7 @@ export default function OpeningHoursSection() {
                   idx === SCHEDULE.length - 1 ? 'border-b' : ''
                 }`}
               >
-                <span className="text-[13px] font-bold tracking-[0.12em] text-[#1B75BC]">
+                <span className="font-display text-[15px] font-semibold uppercase tracking-[0.12em] text-[#1B75BC]">
                   {block.day}
                 </span>
                 <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
@@ -102,7 +101,7 @@ export default function OpeningHoursSection() {
                       {tIdx > 0 && (
                         <span className="text-[14px] font-medium text-[#80440F]">|</span>
                       )}
-                      <span className="font-display text-[24px] font-semibold leading-[32px] text-black sm:text-[26px]">
+                      <span className="font-display text-[24px] font-medium uppercase tracking-[0.03em] text-black sm:text-[28px]">
                         {time}
                       </span>
                     </div>

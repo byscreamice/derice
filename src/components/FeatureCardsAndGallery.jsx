@@ -4,8 +4,9 @@ import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 
 const EASE = [0.22, 1, 0.36, 1]
 const TOAST_MENU_URL = 'https://www.toasttab.com/derice-iowa'
+const INITIAL_VISIBLE = 9
 
-// Exact 10-photo homepage slideshow from dericeiowa.com center card
+// 10-photo slideshow inside the center card (all original homepage slideshow images)
 const CENTER_SLIDESHOW = [
   { src: './images/derice/interior-bar-dining.jpg', alt: 'Curved bar and dining room view inside De Rice' },
   { src: './images/derice/interior-partition.jpg', alt: 'Dining area with wooden railing looking toward the sushi bar mural' },
@@ -19,16 +20,19 @@ const CENTER_SLIDESHOW = [
   { src: './images/derice/dish-chicken-noodles.jpg', alt: 'Stir-fried noodles with chicken and vegetables' },
 ]
 
-// Complete collection of every unique restaurant photograph from dericeiowa.com & /our-gallery
+// Complete collection of all 29 unique restaurant photographs from dericeiowa.com & /our-gallery
 const GALLERY_PHOTOS = [
   { src: './images/derice/hero-sushi.jpg', title: 'Assorted Nigiri Platter', category: 'Sushi & Sashimi' },
   { src: './images/derice/hero-curry.jpg', title: 'Thai Red Curry', category: 'Thai Cuisine' },
-  { src: './images/derice/gallery-hero-green-curry.jpg', title: 'Thai Green Curry', category: 'Thai Cuisine' },
-  { src: './images/derice/story-sushi.jpg', title: 'Nigiri & Gunkan on Slate', category: 'Sushi & Sashimi' },
   { src: './images/derice/card-pad-thai.jpg', title: 'Shrimp Pad Thai', category: 'Thai Cuisine' },
-  { src: './images/derice/dish-orange-chicken.jpg', title: 'Glazed Orange Chicken', category: 'Thai Cuisine' },
   { src: './images/derice/dish-sushi-flatlay.jpg', title: 'Chef Sushi & Roll Spread', category: 'Sushi & Sashimi' },
+  { src: './images/derice/gallery-hero-green-curry.jpg', title: 'Thai Green Curry', category: 'Thai Cuisine' },
   { src: './images/derice/dish-salmon-sashimi.jpg', title: 'Fresh Salmon Sashimi', category: 'Sushi & Sashimi' },
+  { src: './images/derice/dish-orange-chicken.jpg', title: 'Glazed Orange Chicken', category: 'Thai Cuisine' },
+  { src: './images/derice/interior-sushi-mural.jpg', title: 'Sushi Bar & Mural', category: 'Interior' },
+  { src: './images/derice/interior-booths.jpg', title: 'Booth Seating', category: 'Interior' },
+  // Remaining photos revealed via "View More" or category filter
+  { src: './images/derice/story-sushi.jpg', title: 'Nigiri & Gunkan on Slate', category: 'Sushi & Sashimi' },
   { src: './images/derice/dish-chicken-noodles.jpg', title: 'Stir-Fried Chicken Noodles', category: 'Thai Cuisine' },
   { src: './images/derice/gallery-green-curry-bowl.jpg', title: 'Green Curry with Thai Basil', category: 'Thai Cuisine' },
   { src: './images/derice/gallery-sushi-platter.jpg', title: 'Mixed Sushi & Maki Platter', category: 'Sushi & Sashimi' },
@@ -47,8 +51,6 @@ const GALLERY_PHOTOS = [
   { src: './images/derice/interior-bar-dining.jpg', title: 'Dining Room & Bar', category: 'Interior' },
   { src: './images/derice/interior-partition.jpg', title: 'Main Dining Area', category: 'Interior' },
   { src: './images/derice/interior-bar-counter.jpg', title: 'Curved Bar Counter', category: 'Interior' },
-  { src: './images/derice/interior-booths.jpg', title: 'Booth Seating', category: 'Interior' },
-  { src: './images/derice/interior-sushi-mural.jpg', title: 'Sushi Bar & Mural', category: 'Interior' },
   { src: './images/derice/exterior-storefront.jpg', title: 'Johnston Storefront', category: 'Interior' },
 ]
 
@@ -58,6 +60,7 @@ export default function FeatureCardsAndGallery() {
   const shouldReduceMotion = useReducedMotion()
   const [slideIdx, setSlideIdx] = useState(0)
   const [category, setCategory] = useState('All')
+  const [showAll, setShowAll] = useState(false)
   const [lightboxIdx, setLightboxIdx] = useState(null)
 
   const filteredPhotos =
@@ -65,12 +68,17 @@ export default function FeatureCardsAndGallery() {
       ? GALLERY_PHOTOS
       : GALLERY_PHOTOS.filter((p) => p.category === category)
 
-  // Gentle auto-advance on the center card 10-photo slideshow
+  const displayedPhotos =
+    category === 'All' && !showAll
+      ? filteredPhotos.slice(0, INITIAL_VISIBLE)
+      : filteredPhotos
+
+  // Quiet auto-advance on the center card slideshow
   useEffect(() => {
     if (shouldReduceMotion) return
     const timer = setInterval(() => {
       setSlideIdx((prev) => (prev + 1) % CENTER_SLIDESHOW.length)
-    }, 4200)
+    }, 4600)
     return () => clearInterval(timer)
   }, [shouldReduceMotion])
 
@@ -80,31 +88,31 @@ export default function FeatureCardsAndGallery() {
       if (lightboxIdx === null) return
       if (e.key === 'Escape') setLightboxIdx(null)
       if (e.key === 'ArrowRight') {
-        setLightboxIdx((prev) => (prev + 1) % filteredPhotos.length)
+        setLightboxIdx((prev) => (prev + 1) % displayedPhotos.length)
       }
       if (e.key === 'ArrowLeft') {
-        setLightboxIdx((prev) => (prev - 1 + filteredPhotos.length) % filteredPhotos.length)
+        setLightboxIdx((prev) => (prev - 1 + displayedPhotos.length) % displayedPhotos.length)
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [lightboxIdx, filteredPhotos.length])
+  }, [lightboxIdx, displayedPhotos.length])
 
   return (
     <>
-      {/* 3-Card Feature Row matching dericeiowa.com exact sequence (#1B75BC / #FFFFFF / #1B75BC) */}
+      {/* 3-Card Feature Row matching original color sequence (#1B75BC / #FFFFFF / #1B75BC) */}
       <section
         id="menu"
         className="w-full px-6 py-20 lg:px-16 lg:py-24"
         style={{
           backgroundImage:
-            'linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url("./images/derice/bg-spices.jpg")',
+            'linear-gradient(rgba(0,0,0,0.68), rgba(0,0,0,0.68)), url("./images/derice/bg-spices.jpg")',
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
       >
         <div className="mx-auto grid max-w-[1280px] grid-cols-1 gap-7 md:grid-cols-3">
-          {/* Card 1: Tasting Menu (#1B75BC top + Pad Thai photo bottom) */}
+          {/* Card 1: Tasting Menu */}
           <motion.a
             href={TOAST_MENU_URL}
             target="_blank"
@@ -114,16 +122,16 @@ export default function FeatureCardsAndGallery() {
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.5, ease: EASE }}
             whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
           >
             <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
-              <h3 className="font-display text-[40px] leading-[1.08] font-medium">
+              <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em]">
                 Tasting
                 <br />
                 Menu
               </h3>
-              <div className="my-5 h-[2px] w-14 border-y border-white/80" />
-              <span className="text-[14px] font-medium tracking-[0.06em] transition-transform duration-200 group-hover:translate-x-1">
+              <div className="my-5 h-[2px] w-14 border-y border-white/75" />
+              <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] transition-transform duration-200 group-hover:translate-x-1">
                 See Our Menu &gt;
               </span>
             </div>
@@ -137,13 +145,13 @@ export default function FeatureCardsAndGallery() {
             </div>
           </motion.a>
 
-          {/* Card 2: Embedded 10-photo slideshow top + Restaurant Hours (#FFFFFF bottom) */}
+          {/* Card 2: Embedded Slideshow + Restaurant Hours */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.04, ease: EASE }}
-            className="flex flex-col overflow-hidden rounded-[2px] border border-[#D5DCE2] bg-white shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.05, ease: EASE }}
+            className="flex flex-col overflow-hidden rounded-[2px] border border-[#D5DCE2] bg-white shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
           >
             <div className="relative aspect-[3/2] w-full overflow-hidden bg-[#121210]">
               <AnimatePresence mode="sync">
@@ -154,64 +162,46 @@ export default function FeatureCardsAndGallery() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  transition={{ duration: 0.55, ease: EASE }}
+                  transition={{ duration: 0.6, ease: EASE }}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
               </AnimatePresence>
-              <button
-                type="button"
-                onClick={() =>
-                  setSlideIdx((prev) => (prev - 1 + CENTER_SLIDESHOW.length) % CENTER_SLIDESHOW.length)
-                }
-                aria-label="Previous restaurant photo"
-                className="absolute left-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white hover:bg-black/70 cursor-pointer"
-              >
-                <ChevronLeft size={16} />
-              </button>
-              <button
-                type="button"
-                onClick={() => setSlideIdx((prev) => (prev + 1) % CENTER_SLIDESHOW.length)}
-                aria-label="Next restaurant photo"
-                className="absolute right-2 top-1/2 -translate-y-1/2 flex h-8 w-8 items-center justify-center rounded-full bg-black/45 text-white hover:bg-black/70 cursor-pointer"
-              >
-                <ChevronRight size={16} />
-              </button>
             </div>
 
             <a
               href="#hours"
               className="group flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-[#484D56]"
             >
-              <h3 className="font-display text-[40px] leading-[1.08] font-medium text-black">
+              <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em] text-black">
                 Restaurant
                 <br />
                 Hours
               </h3>
               <div className="my-5 h-[2px] w-14 border-y border-[#484D56]/60" />
-              <span className="text-[14px] font-medium tracking-[0.06em] text-[#1B75BC] transition-transform duration-200 group-hover:translate-x-1">
+              <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] text-[#1B75BC] transition-transform duration-200 group-hover:translate-x-1">
                 See Hours &gt;
               </span>
             </a>
           </motion.div>
 
-          {/* Card 3: Our Location (#1B75BC top + plate photo bottom) */}
+          {/* Card 3: Our Location */}
           <motion.a
             href="#contact"
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.08, ease: EASE }}
+            transition={{ duration: 0.5, delay: shouldReduceMotion ? 0 : 0.1, ease: EASE }}
             whileHover={shouldReduceMotion ? undefined : { y: -4 }}
-            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.55)]"
+            className="group flex flex-col overflow-hidden rounded-[2px] border border-[#8892A1] bg-[#1B75BC] shadow-[0_18px_40px_rgba(0,0,0,0.5)]"
           >
             <div className="flex flex-1 flex-col items-center justify-center px-8 py-12 text-center text-white">
-              <h3 className="font-display text-[40px] leading-[1.08] font-medium">
+              <h3 className="font-display text-[40px] leading-[1.05] font-semibold uppercase tracking-[0.04em]">
                 Our
                 <br />
                 Location
               </h3>
-              <div className="my-5 h-[2px] w-14 border-y border-white/80" />
-              <span className="text-[14px] font-medium tracking-[0.06em] transition-transform duration-200 group-hover:translate-x-1">
+              <div className="my-5 h-[2px] w-14 border-y border-white/75" />
+              <span className="font-display text-[15px] font-medium uppercase tracking-[0.12em] transition-transform duration-200 group-hover:translate-x-1">
                 Contact Us &gt;
               </span>
             </div>
@@ -227,18 +217,18 @@ export default function FeatureCardsAndGallery() {
         </div>
       </section>
 
-      {/* Complete Gallery — Every Unique Photo from dericeiowa.com & /our-gallery */}
+      {/* Curated Gallery — 9 photos initially on All, expandable to all 29 original photos */}
       <section
         id="gallery"
         className="w-full bg-[#F4F2EE] px-6 py-20 lg:px-16 lg:py-24"
       >
-        <div className="mx-auto max-w-[1440px]">
+        <div className="mx-auto max-w-[1280px]">
           <div className="mb-10 flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-end">
             <div>
-              <h2 className="font-display text-[46px] leading-[1.05] font-medium text-black sm:text-[56px]">
+              <h2 className="font-display text-[48px] leading-[1] font-semibold uppercase tracking-[0.04em] text-black sm:text-[56px]">
                 Gallery
               </h2>
-              <svg width="84" height="16" viewBox="47.499 83.002 105.003 33.999" fill="none" aria-hidden="true" className="mt-2">
+              <svg width="76" height="14" viewBox="47.499 83.002 105.003 33.999" fill="none" aria-hidden="true" className="mt-3">
                 <path d="M51 90c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#1B75BC" strokeWidth="4" strokeLinecap="round" />
                 <path d="M51 102c12 0 12 8 24 8s12-8 24-8 12 8 24 8 12-8 24-8" stroke="#1B75BC" strokeWidth="4" strokeLinecap="round" />
               </svg>
@@ -252,8 +242,9 @@ export default function FeatureCardsAndGallery() {
                   onClick={() => {
                     setLightboxIdx(null)
                     setCategory(cat)
+                    if (cat !== 'All') setShowAll(false)
                   }}
-                  className={`rounded-[2px] px-4 py-2 text-[13px] font-medium transition-colors cursor-pointer ${
+                  className={`rounded-[2px] px-4 py-2 font-display text-[14px] font-medium uppercase tracking-[0.1em] transition-colors cursor-pointer ${
                     category === cat
                       ? 'bg-[#1B75BC] text-white'
                       : 'border border-[#D5DCE2] bg-white text-[#2F2E2E] hover:border-[#1B75BC] hover:text-[#1B75BC]'
@@ -265,8 +256,8 @@ export default function FeatureCardsAndGallery() {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-            {filteredPhotos.map((photo, idx) => (
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {displayedPhotos.map((photo, idx) => (
               <button
                 key={photo.src}
                 type="button"
@@ -279,20 +270,36 @@ export default function FeatureCardsAndGallery() {
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-transparent to-transparent p-3.5 opacity-0 transition-opacity duration-250 group-hover:opacity-100">
-                  <span className="font-display text-[19px] leading-tight font-medium text-white">
+                <div className="absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-transparent to-transparent p-4 opacity-0 transition-opacity duration-250 group-hover:opacity-100">
+                  <span className="font-display text-[20px] font-medium uppercase tracking-[0.04em] text-white">
                     {photo.title}
                   </span>
                 </div>
               </button>
             ))}
           </div>
+
+          {/* Clean View More / Show Less Toggle for All tab */}
+          {category === 'All' && (
+            <div className="mt-10 flex justify-center">
+              <motion.button
+                type="button"
+                onClick={() => setShowAll((prev) => !prev)}
+                whileHover={shouldReduceMotion ? undefined : { y: -1 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ duration: 0.18, ease: EASE }}
+                className="flex h-[48px] items-center justify-center rounded-[2px] border border-[#1B75BC] bg-transparent px-9 font-display text-[14px] font-semibold uppercase tracking-[0.14em] text-[#1B75BC] transition-colors duration-200 hover:bg-[#1B75BC] hover:text-white cursor-pointer"
+              >
+                {showAll ? 'Show Less' : `View All Photos (${GALLERY_PHOTOS.length})`}
+              </motion.button>
+            </div>
+          )}
         </div>
       </section>
 
       {/* Lightbox Modal */}
       <AnimatePresence>
-        {lightboxIdx !== null && filteredPhotos[lightboxIdx] && (
+        {lightboxIdx !== null && displayedPhotos[lightboxIdx] && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -302,7 +309,7 @@ export default function FeatureCardsAndGallery() {
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/92 p-4 sm:p-8"
             role="dialog"
             aria-modal="true"
-            aria-label={filteredPhotos[lightboxIdx].title}
+            aria-label={displayedPhotos[lightboxIdx].title}
           >
             <button
               type="button"
@@ -317,7 +324,7 @@ export default function FeatureCardsAndGallery() {
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                setLightboxIdx((prev) => (prev - 1 + filteredPhotos.length) % filteredPhotos.length)
+                setLightboxIdx((prev) => (prev - 1 + displayedPhotos.length) % displayedPhotos.length)
               }}
               aria-label="Previous photo"
               className="absolute left-4 sm:left-8 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"
@@ -326,7 +333,7 @@ export default function FeatureCardsAndGallery() {
             </button>
 
             <motion.div
-              key={filteredPhotos[lightboxIdx].src}
+              key={displayedPhotos[lightboxIdx].src}
               initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0 }}
@@ -335,12 +342,12 @@ export default function FeatureCardsAndGallery() {
               className="flex max-h-[86vh] w-full max-w-[960px] flex-col items-center gap-4"
             >
               <img
-                src={filteredPhotos[lightboxIdx].src}
-                alt={filteredPhotos[lightboxIdx].title}
+                src={displayedPhotos[lightboxIdx].src}
+                alt={displayedPhotos[lightboxIdx].title}
                 className="max-h-[75vh] w-full rounded-[2px] object-contain"
               />
-              <p className="font-display text-[26px] font-medium text-white">
-                {filteredPhotos[lightboxIdx].title}
+              <p className="font-display text-[24px] font-medium uppercase tracking-[0.06em] text-white">
+                {displayedPhotos[lightboxIdx].title}
               </p>
             </motion.div>
 
@@ -348,7 +355,7 @@ export default function FeatureCardsAndGallery() {
               type="button"
               onClick={(e) => {
                 e.stopPropagation()
-                setLightboxIdx((prev) => (prev + 1) % filteredPhotos.length)
+                setLightboxIdx((prev) => (prev + 1) % displayedPhotos.length)
               }}
               aria-label="Next photo"
               className="absolute right-4 sm:right-8 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/25 cursor-pointer"

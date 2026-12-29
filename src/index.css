@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-display: "Oswald", "Barlow Condensed", "Arial Narrow", sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
 
   --color-derice-charcoal: #121210;
@@ -15,7 +15,7 @@
   --color-derice-slate: #484D56;
   --color-derice-wood: #80440F;
   --color-derice-crimson: #C52D27;
-  --color-derice-orange: #FF6614;
+  --color-derice-orange: #DF9328;
 }
 
 @layer base {
@@ -32,43 +32,5 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-}
-
-/* Hide scrollbars cleanly for horizontal gallery fallback */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Subtle rising steam keyframes for hero 3D dish stage */
-@keyframes steamRise {
-  0% {
-    transform: translateY(12px) scaleX(1);
-    opacity: 0;
-  }
-  30% {
-    opacity: 0.35;
-  }
-  70% {
-    opacity: 0.18;
-  }
-  100% {
-    transform: translateY(-48px) scaleX(1.3);
-    opacity: 0;
-  }
-}
-
-.steam-wisp {
-  animation: steamRise 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .steam-wisp {
-    animation: none;
-    opacity: 0;
   }
 }

@@ -2,7 +2,6 @@ import Navbar from './components/Navbar.jsx'
 import HeroSection from './components/HeroSection.jsx'
 import OurStorySection from './components/OurStorySection.jsx'
 import FeatureCardsAndGallery from './components/FeatureCardsAndGallery.jsx'
-import LiveWorldSection from './components/LiveWorldSection.jsx'
 import OpeningHoursSection from './components/OpeningHoursSection.jsx'
 import ContactSection from './components/ContactSection.jsx'
 import Footer from './components/Footer.jsx'
@@ -15,7 +14,6 @@ export default function App() {
         <HeroSection />
         <OurStorySection />
         <FeatureCardsAndGallery />
-        <LiveWorldSection />
         <OpeningHoursSection />
         <ContactSection />
       </main>
