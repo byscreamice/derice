@@ -1,76 +1,95 @@
 import { useEffect, useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
-import { Phone } from 'lucide-react'
+import gsap from 'gsap'
+import { ArrowUpRight } from 'lucide-react'
 
 const TOAST_MENU_URL = 'https://www.toasttab.com/derice-iowa'
 
 export default function HeroSection({ reducedMotion }) {
   const sectionRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  })
-
-  const rotateX = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 8])
-  const y = useTransform(scrollYProgress, [0, 1], [0, reducedMotion ? 0 : 32])
-  const scale = useTransform(scrollYProgress, [0, 1], [1, reducedMotion ? 1 : 0.96])
+  const ctaRef = useRef(null)
 
   useEffect(() => {
-    // Keeps initial paint clean and instantaneous
-  }, [])
+    if (reducedMotion || !sectionRef.current) return
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-line-inner', {
+        yPercent: 112,
+        opacity: 0,
+        duration: 0.95,
+        stagger: 0.09,
+        ease: 'power4.out',
+        delay: 0.08,
+      })
+      gsap.from('.hero-fade', {
+        y: 20,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'power3.out',
+        delay: 0.35,
+      })
+    }, sectionRef)
+    return () => ctx.revert()
+  }, [reducedMotion])
+
+  // Magnetic pointer response on primary CTA
+  const onCtaMove = (e) => {
+    if (reducedMotion || !ctaRef.current) return
+    const rect = ctaRef.current.getBoundingClientRect()
+    const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.22
+    const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22
+    ctaRef.current.style.transform = `translate3d(${dx}px, ${dy}px, 0)`
+  }
+
+  const onCtaLeave = () => {
+    if (!ctaRef.current) return
+    ctaRef.current.style.transform = 'translate3d(0, 0, 0)'
+  }
 
   return (
     <section
-      id="home"
+      id="top"
       ref={sectionRef}
-      className="relative flex w-full flex-col items-center bg-[#121210] px-6 pt-16 pb-20 lg:px-12 lg:pt-20 lg:pb-24"
+      className="relative z-10 flex min-h-screen w-full items-center px-6 pt-28 pb-20 lg:px-12"
     >
-      <div className="mx-auto flex w-full max-w-[1280px] flex-col items-center text-center">
-        <p className="font-display text-[14px] font-medium uppercase tracking-[0.28em] text-[#92BADC]">
-          THAI &amp; JAPANESE CUISINE
+      <div className="mx-auto flex w-full max-w-[1380px] flex-col items-start">
+        <p className="hero-fade font-mono-label mb-6 text-[11px] uppercase tracking-[0.22em] text-[#92BADC]">
+          Johnston, Iowa · Thai &amp; Japanese Cuisine
         </p>
 
-        <h1 className="mt-3 font-display text-[clamp(3.75rem,9vw,7rem)] leading-[0.95] font-bold uppercase tracking-[0.06em] text-white">
-          DE RICE
+        <h1 className="max-w-[780px] font-display text-[clamp(3.2rem,8.4vw,7.4rem)] leading-[0.94] font-bold text-[#F5F5F7]">
+          <span className="block overflow-hidden">
+            <span className="hero-line-inner block">Crafted Fire.</span>
+          </span>
+          <span className="block overflow-hidden">
+            <span className="hero-line-inner block">Quiet Blade.</span>
+          </span>
         </h1>
 
-        <p className="mt-3 text-[13px] font-medium uppercase tracking-[0.26em] text-white/90">
-          - JOHNSTON, IOWA -
+        <p className="hero-fade mt-8 max-w-[460px] text-[clamp(1rem,1.25vw,1.125rem)] leading-[1.7] text-[#D1D5DB]">
+          Hand-pressed sushi, aromatic Thai curries, and strong brewed Thai coffee
+          served fresh in a calm, contemporary dining room.
         </p>
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <div className="hero-fade mt-10 flex flex-wrap items-center gap-5">
           <a
+            ref={ctaRef}
             href={TOAST_MENU_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex h-[50px] min-w-[172px] items-center justify-center rounded-[2px] bg-[#1B75BC] px-8 font-display text-[15px] font-semibold uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-[#15629E]"
+            onMouseMove={onCtaMove}
+            onMouseLeave={onCtaLeave}
+            className="inline-flex h-[54px] items-center gap-2.5 rounded-full bg-[#1B75BC] px-8 text-[14px] font-semibold text-white transition-[transform,background-color] duration-200 ease-out hover:bg-[#15629E]"
           >
-            OUR MENU
+            <span>Explore Menu</span>
+            <ArrowUpRight size={17} strokeWidth={2} />
           </a>
+
           <a
             href="tel:+1-515-635-0682"
-            className="flex h-[50px] min-w-[172px] items-center justify-center gap-2 rounded-[2px] border border-white/80 bg-transparent px-8 font-display text-[15px] font-medium uppercase tracking-[0.14em] text-white transition-colors duration-200 hover:bg-white hover:text-black"
+            className="inline-flex h-[54px] items-center rounded-full border border-white/60 bg-transparent px-8 text-[14px] font-medium text-[#F5F5F7] backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-black"
           >
-            <Phone size={15} strokeWidth={1.6} />
-            <span>CALL NOW!</span>
+            Call 515-635-0682
           </a>
-        </div>
-
-        {/* Nano Banana 3 Hero 3D Render with subtle scroll-linked depth */}
-        <div
-          className="mt-12 w-full max-w-[1120px]"
-          style={{ perspective: '1400px' }}
-        >
-          <motion.div
-            style={{ rotateX, y, scale }}
-            className="aspect-[16/9] w-full overflow-hidden rounded-[4px] bg-[#121210] shadow-[0_32px_80px_rgba(0,0,0,0.65)] will-change-transform"
-          >
-            <img
-              src="./images/renders/curry-sushi-3d.jpg"
-              alt="Steaming ceramic bowl of Thai red curry beside a slate plate of salmon nigiri and dragon roll"
-              className="h-full w-full object-cover"
-            />
-          </motion.div>
         </div>
       </div>
     </section>

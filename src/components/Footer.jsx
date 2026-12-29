@@ -1,58 +1,77 @@
+import { ArrowUpRight } from 'lucide-react'
+
+const TOAST_MENU_URL = 'https://www.toasttab.com/derice-iowa'
+
 export default function Footer() {
   return (
     <footer
-      className="w-full border-y-[10px] border-[#1B75BC] text-white"
-      style={{
-        backgroundImage:
-          'linear-gradient(rgba(128,68,15,0.88), rgba(128,68,15,0.88)), url("./images/derice/bg-parchment.jpg")',
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      }}
+      id="visit"
+      className="relative z-10 w-full border-y-[10px] border-[#1B75BC] bg-[#80440F]/95 px-6 pt-24 pb-12 backdrop-blur-md lg:px-12"
     >
-      <div className="mx-auto flex max-w-[1280px] flex-col items-start justify-between gap-8 px-6 py-14 md:flex-row md:items-center lg:px-12">
-        <a href="#home" className="flex items-center gap-3.5">
-          <img
-            src="./images/derice/hero-emblem.png"
-            alt="De Rice emblem"
-            className="h-12 w-12 object-contain"
-          />
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-[30px] font-bold uppercase tracking-[0.06em] text-white">
-              DE RICE
-            </span>
-            <span className="mt-1 font-display text-[11px] font-medium uppercase tracking-[0.2em] text-[#EAA422]">
-              THAI &amp; JAPANESE CUISINE
-            </span>
+      <div className="mx-auto max-w-[1380px]">
+        {/* Closing CTA */}
+        <div className="flex flex-col items-start justify-between gap-10 pb-16 lg:flex-row lg:items-end">
+          <div>
+            <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#EAA422]">
+              Visit Johnston
+            </p>
+            <h2 className="mt-4 max-w-[680px] font-display text-[clamp(2.5rem,6vw,5.2rem)] leading-[0.98] font-bold text-white">
+              Ready for tonight&apos;s table.
+            </h2>
           </div>
-        </a>
 
-        <div className="flex flex-col gap-1.5 text-[14px] leading-[24px] text-white md:text-right">
-          <span>8460 Birchwood Ct, Suite #100, Johnston, Iowa 50131</span>
-          <a href="tel:+1-515-635-0682" className="hover:underline">
-            Tel: 515-635-0682
-          </a>
-          <a href="mailto:dericejohnston@gmail.com" className="hover:underline">
-            Email: dericejohnston@gmail.com
+          <a
+            href={TOAST_MENU_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-[56px] items-center gap-2.5 rounded-full bg-[#1B75BC] px-9 text-[14px] font-semibold text-white transition-colors duration-200 hover:bg-[#15629E]"
+          >
+            <span>Order Online</span>
+            <ArrowUpRight size={18} />
           </a>
         </div>
-      </div>
 
-      <div className="border-t border-white/15">
-        <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-3 px-6 py-5 text-[13px] text-[#F2E6DA] sm:flex-row lg:px-12">
-          <span>© 2026 Dericeiowa.com</span>
-          <div className="flex items-center gap-6 font-display text-[13px] uppercase tracking-[0.1em]">
-            <a href="#our-story" className="hover:text-white">Our Story</a>
-            <a
-              href="https://www.toasttab.com/derice-iowa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white"
-            >
-              Menu
-            </a>
-            <a href="#gallery" className="hover:text-white">Gallery</a>
-            <a href="#contact" className="hover:text-white">Contact Us</a>
+        {/* Hours & Contact Facts */}
+        <div className="grid grid-cols-1 gap-10 border-t border-white/20 py-14 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="flex flex-col gap-2 text-[14px] text-[#F2E6DA]">
+            <span className="font-mono-label mb-1 text-[11px] uppercase tracking-[0.18em] text-[#EAA422]">
+              Location
+            </span>
+            <span>8460 Birchwood Ct, Suite #100</span>
+            <span>Johnston, Iowa 50131</span>
           </div>
+
+          <div className="flex flex-col gap-2 text-[14px] text-[#F2E6DA]">
+            <span className="font-mono-label mb-1 text-[11px] uppercase tracking-[0.18em] text-[#EAA422]">
+              Hours
+            </span>
+            <span>Mon–Thu: 11 AM–2 PM · 5–9 PM</span>
+            <span>Fri: 11 AM–2 PM · 5–10 PM</span>
+            <span>Sat: 12–10 PM · Sun: 12–9 PM</span>
+          </div>
+
+          <div className="flex flex-col gap-2 text-[14px] text-[#F2E6DA]">
+            <span className="font-mono-label mb-1 text-[11px] uppercase tracking-[0.18em] text-[#EAA422]">
+              Contact
+            </span>
+            <a href="tel:+1-515-635-0682" className="w-fit hover:text-white">
+              515-635-0682
+            </a>
+            <a
+              href="mailto:dericejohnston@gmail.com"
+              className="w-fit hover:text-white"
+            >
+              dericejohnston@gmail.com
+            </a>
+          </div>
+        </div>
+
+        {/* Copyright */}
+        <div className="flex flex-col items-start justify-between gap-3 border-t border-white/20 pt-8 text-[12px] text-[#F2E6DA] sm:flex-row sm:items-center">
+          <span>© 2026 Dericeiowa.com</span>
+          <span className="font-mono-label text-[11px] uppercase tracking-[0.16em]">
+            De Rice · Johnston, IA
+          </span>
         </div>
       </div>
     </footer>
