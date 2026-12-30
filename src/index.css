@@ -4,46 +4,49 @@
   --font-display: "Oswald", "Arial Narrow", sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --color-obsidian: #121210;
-  --color-gold: #D4A24C;
-  --color-amber-deep: #C97A2B;
-  --color-cream: #F4F2EE;
+  --color-surface: #181714;
+  --color-rule: #2D2A24;
+  --color-cobalt: #1B75BC;
+  --color-cobalt-dark: #15629E;
+  --color-gold: #EAA422;
+  --color-ice: #92BADC;
+  --color-wood: #5C310C;
+  --color-cream: #F5F3EF;
 }
 
 @layer base {
   html {
     background-color: #121210;
-    color: #F5F5F7;
+    color: #F5F3EF;
     font-family: var(--font-sans);
     overflow-x: clip;
   }
 
   body {
     background-color: #121210;
+    color: #F5F3EF;
     overflow-x: clip;
   }
 
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
   }
+
+  :focus-visible {
+    outline: 2px solid #EAA422;
+    outline-offset: 2px;
+  }
 }
 
-/* Clean solid surface with subtle border highlight for showcase cards */
-.bento-card {
-  position: relative;
-  background: #181815;
-  border: 1px solid #2C2A25;
-  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 280ms ease;
+.no-scrollbar {
+  scrollbar-width: none;
 }
-
-.bento-card:hover {
-  border-color: #1B75BC;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-  .bento-card {
-    transition: border-color 200ms ease;
   }
 }

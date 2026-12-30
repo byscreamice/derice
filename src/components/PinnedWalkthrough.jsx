@@ -1,123 +1,142 @@
-import { useRef } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion } from 'framer-motion'
 
 const EASE = [0.22, 1, 0.36, 1]
 
-const CHAPTERS = [
-  {
-    index: '01',
-    title: 'Aromatic Thai Craft',
-    description:
-      'Our restaurant is designed for guests who want delicious Thai and Japanese dishes with an inviting, lively vibe and attentive, friendly service.',
-    image: './images/derice/card-pad-thai.jpg',
-    alt: 'Shrimp Pad Thai with bean sprouts and lime wedges',
-    caption: 'Shrimp Pad Thai',
-  },
-  {
-    index: '02',
-    title: 'Precision Sushi Bar',
-    description:
-      'Every dish is made with fresh, high-quality Thai and Japanese ingredients — from hand-pressed nigiri and salmon sashimi to house specialty rolls.',
-    image: './images/derice/dish-salmon-sashimi.jpg',
-    alt: 'Fresh salmon sashimi served over shredded daikon',
-    caption: 'Fresh Salmon Sashimi',
-  },
-  {
-    index: '03',
-    title: 'Warm Dining & Drinks',
-    description:
-      'Prepared by experienced chefs alongside refreshing, warm, and exotic beverages — including our signature strong Thai coffee and sweet iced Thai tea.',
-    image: './images/derice/interior-sushi-mural.jpg',
-    alt: 'De Rice sushi bar counter beneath the Japanese mural',
-    caption: 'Sushi Bar · Johnston, Iowa',
-  },
-]
-
-function ChapterRow({ chapter, index, reducedMotion }) {
-  const reversed = index % 2 === 1
-
-  return (
-    <div className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-20">
-      {/* Real Food Photo with crisp pop-up reveal */}
-      <motion.div
-        initial={reducedMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.94, y: 24 }}
-        whileInView={{ opacity: 1, scale: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.65, ease: EASE }}
-        className={`overflow-hidden rounded-[4px] border border-[#2C2A25] bg-[#181815] shadow-[0_20px_52px_rgba(0,0,0,0.45)] lg:col-span-7 will-change-transform ${
-          reversed ? 'lg:order-2' : 'lg:order-1'
-        }`}
-      >
-        <div className="aspect-[16/10] w-full overflow-hidden">
-          <img
-            src={chapter.image}
-            alt={chapter.alt}
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-500 ease-out hover:scale-105"
-          />
-        </div>
-      </motion.div>
-
-      {/* Solid Architectural Copy Card */}
-      <motion.div
-        initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.58, delay: 0.08, ease: EASE }}
-        className={`lg:col-span-5 ${reversed ? 'lg:order-1' : 'lg:order-2'}`}
-      >
-        <div className="rounded-[4px] border border-[#2C2A25] border-l-2 border-l-[#1B75BC] bg-[#181815] p-8 sm:p-10">
-          <span className="font-display text-[13px] font-semibold uppercase tracking-[0.22em] text-[#92BADC]">
-            {chapter.index}
-          </span>
-          <h2 className="mt-3 font-display text-[clamp(1.9rem,3vw,2.6rem)] leading-[1.06] font-semibold uppercase tracking-[0.03em] text-white">
-            {chapter.title}
-          </h2>
-          <p className="mt-4 text-[15px] leading-[1.7] text-[#D1D5DB]">
-            {chapter.description}
-          </p>
-        </div>
-      </motion.div>
-    </div>
-  )
-}
-
 export default function PinnedWalkthrough({ reducedMotion }) {
-  const sectionRef = useRef(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start center', 'end center'],
-  })
-
-  const railScaleY = useTransform(scrollYProgress, [0, 1], [0, 1])
-
   return (
     <section
       id="story"
-      ref={sectionRef}
-      className="relative z-10 w-full border-t border-[#24231F] bg-[#151512] px-6 py-12 lg:px-16"
+      className="relative z-10 w-full border-t border-[#2D2A24] bg-[#121210] px-6 py-24 lg:px-12 lg:py-32"
     >
-      {/* Left-edge 2px vertical gold chapter progress rail */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none sticky top-0 z-20 hidden lg:block h-0"
-      >
-        <div className="-ml-8 mt-[26vh] h-[48vh] w-[2px] bg-white/10">
-          <motion.div
-            style={{ scaleY: reducedMotion ? 1 : railScaleY, transformOrigin: 'top' }}
-            className="h-full w-full bg-[#EAA422]"
-          />
+      <div className="mx-auto grid max-w-[1380px] grid-cols-1 items-start gap-14 lg:grid-cols-12 lg:gap-16">
+        {/* Left: Calm Editorial Copy */}
+        <motion.div
+          initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.6, ease: EASE }}
+          className="lg:sticky lg:top-28 lg:col-span-5"
+        >
+          <h2 className="font-display text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[0.98] font-semibold uppercase tracking-[0.03em] text-[#F5F3EF]">
+            Our Story
+          </h2>
+
+          <div className="mt-7 space-y-5 text-[16px] leading-[1.72] text-[#C8C2B8]">
+            <p>
+              De Rice brings together two kitchens under one roof in Johnston: the bold,
+              aromatic curries and wok-fired noodles of Thailand alongside a quiet,
+              focused sushi bar.
+            </p>
+            <p>
+              Every dish is prepared to order with fresh ingredients by experienced chefs
+              who care as much about balance as warmth. Whether you stop in for a quick
+              weekday lunch or linger over dinner with friends, the dining room is lively,
+              relaxed, and welcoming.
+            </p>
+            <p>
+              Pair your meal with something crisp or comforting from our drink list —
+              from refreshing iced Thai tea with sweet cream to strong, traditional Thai
+              coffee brewed fresh.
+            </p>
+          </div>
+
+          {/* Grounded Kitchen Highlights — hairline rules, no boxed cards */}
+          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[#2D2A24] pt-7">
+            <div>
+              <dt className="text-[12px] text-[#9A948B]">Thai Kitchen</dt>
+              <dd className="mt-1 font-display text-[19px] font-medium uppercase tracking-[0.04em] text-[#F5F3EF]">
+                Curries &amp; Wok
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[12px] text-[#9A948B]">Japanese Bar</dt>
+              <dd className="mt-1 font-display text-[19px] font-medium uppercase tracking-[0.04em] text-[#F5F3EF]">
+                Nigiri &amp; Rolls
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[12px] text-[#9A948B]">Beverages</dt>
+              <dd className="mt-1 font-display text-[19px] font-medium uppercase tracking-[0.04em] text-[#F5F3EF]">
+                Thai Tea &amp; Coffee
+              </dd>
+            </div>
+            <div>
+              <dt className="text-[12px] text-[#9A948B]">Service</dt>
+              <dd className="mt-1 font-display text-[19px] font-medium uppercase tracking-[0.04em] text-[#F5F3EF]">
+                Dine-In &amp; Carryout
+              </dd>
+            </div>
+          </dl>
+
+          <a
+            href="#menu-preview"
+            className="mt-9 inline-flex h-11 items-center rounded-sm border border-[#2D2A24] bg-[#181714] px-6 text-[14px] font-medium text-[#F5F3EF] transition-colors hover:border-[#EAA422] hover:text-[#EAA422]"
+          >
+            Browse the Menu
+          </a>
+        </motion.div>
+
+        {/* Right: Asymmetric Real Photography Composition */}
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
+          <motion.figure
+            initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="sm:col-span-2"
+          >
+            <div className="aspect-[16/10] w-full overflow-hidden rounded-sm bg-[#181714]">
+              <img
+                src="./images/derice/hero-curry.jpg"
+                alt="Assorted nigiri sushi platter arranged on a wooden board"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-2.5 text-[13px] text-[#9A948B]">
+              Assorted nigiri platter prepared at the sushi bar
+            </figcaption>
+          </motion.figure>
+
+          <motion.figure
+            initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.06, ease: EASE }}
+          >
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#181714]">
+              <img
+                src="./images/derice/card-pad-thai.jpg"
+                alt="Shrimp Pad Thai garnished with lime wedges and bean sprouts"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-2.5 text-[13px] text-[#9A948B]">
+              House Shrimp Pad Thai
+            </figcaption>
+          </motion.figure>
+
+          <motion.figure
+            initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.12, ease: EASE }}
+          >
+            <div className="aspect-[4/3] w-full overflow-hidden rounded-sm bg-[#181714]">
+              <img
+                src="./images/derice/interior-sushi-mural.jpg"
+                alt="De Rice sushi bar counter beneath the mural"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <figcaption className="mt-2.5 text-[13px] text-[#9A948B]">
+              Inside the Johnston dining room
+            </figcaption>
+          </motion.figure>
         </div>
       </div>
-
-      {CHAPTERS.map((ch, idx) => (
-        <ChapterRow
-          key={ch.index}
-          chapter={ch}
-          index={idx}
-          reducedMotion={reducedMotion}
-        />
-      ))}
     </section>
   )
 }

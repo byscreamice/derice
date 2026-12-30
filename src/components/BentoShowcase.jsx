@@ -1,186 +1,223 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { X, ChevronLeft, ChevronRight } from 'lucide-react'
 
-const SHOWCASE_ITEMS = [
+const TABS = [
+  { id: 'all', label: 'All' },
+  { id: 'thai', label: 'Thai Kitchen' },
+  { id: 'sushi', label: 'Sushi Bar' },
+  { id: 'room', label: 'Dining Room' },
+]
+
+const GALLERY_ITEMS = [
   {
     src: './images/derice/hero-curry.jpg',
     title: 'Assorted Nigiri Platter',
-    meta: 'SUSHI BAR',
-    span: 'lg:col-span-7 lg:row-span-2',
-    aspect: 'aspect-[16/10] lg:aspect-auto lg:h-full',
+    category: 'sushi',
+    label: 'Sushi Bar',
   },
   {
     src: './images/derice/hero-sushi.jpg',
     title: 'Thai Red Curry',
-    meta: 'CURRY KITCHEN',
-    span: 'lg:col-span-5',
-    aspect: 'aspect-[16/10]',
+    category: 'thai',
+    label: 'Thai Kitchen',
   },
   {
     src: './images/derice/card-pad-thai.jpg',
     title: 'Shrimp Pad Thai',
-    meta: 'WOK NOODLES',
-    span: 'lg:col-span-5',
-    aspect: 'aspect-[16/10]',
+    category: 'thai',
+    label: 'Thai Kitchen',
   },
   {
     src: './images/derice/dish-salmon-sashimi.jpg',
     title: 'Salmon Sashimi',
-    meta: 'SASHIMI',
-    span: 'lg:col-span-4',
-    aspect: 'aspect-[4/3]',
+    category: 'sushi',
+    label: 'Sushi Bar',
   },
   {
     src: './images/derice/gallery-hero-green-curry.jpg',
     title: 'Thai Green Curry',
-    meta: 'CURRY KITCHEN',
-    span: 'lg:col-span-4',
-    aspect: 'aspect-[4/3]',
+    category: 'thai',
+    label: 'Thai Kitchen',
   },
   {
     src: './images/derice/interior-sushi-mural.jpg',
     title: 'Sushi Bar & Mural',
-    meta: 'DINING ROOM',
-    span: 'lg:col-span-4',
-    aspect: 'aspect-[4/3]',
+    category: 'room',
+    label: 'Dining Room',
   },
   {
     src: './images/derice/dish-sushi-flatlay.jpg',
     title: 'Chef Roll Selection',
-    meta: 'MAKI ROLLS',
-    span: 'lg:col-span-6',
-    aspect: 'aspect-[16/10]',
+    category: 'sushi',
+    label: 'Sushi Bar',
+  },
+  {
+    src: './images/derice/gallery-panang-curry.jpg',
+    title: 'Panang Curry',
+    category: 'thai',
+    label: 'Thai Kitchen',
   },
   {
     src: './images/derice/interior-booths.jpg',
     title: 'Evening Booth Seating',
-    meta: 'INTERIOR',
-    span: 'lg:col-span-6',
-    aspect: 'aspect-[16/10]',
+    category: 'room',
+    label: 'Dining Room',
+  },
+  {
+    src: './images/derice/gallery-salmon-roll.jpg',
+    title: 'Salmon Roll',
+    category: 'sushi',
+    label: 'Sushi Bar',
+  },
+  {
+    src: './images/derice/gallery-tom-kha.jpg',
+    title: 'Tom Kha Soup',
+    category: 'thai',
+    label: 'Thai Kitchen',
+  },
+  {
+    src: './images/derice/interior-bar-counter.jpg',
+    title: 'Bar & Lounge',
+    category: 'room',
+    label: 'Dining Room',
   },
 ]
 
 export default function BentoShowcase({ reducedMotion }) {
+  const [activeTab, setActiveTab] = useState('all')
   const [lightboxIdx, setLightboxIdx] = useState(null)
+
+  const filtered =
+    activeTab === 'all'
+      ? GALLERY_ITEMS
+      : GALLERY_ITEMS.filter((item) => item.category === activeTab)
 
   useEffect(() => {
     const onKey = (e) => {
       if (lightboxIdx === null) return
       if (e.key === 'Escape') setLightboxIdx(null)
       if (e.key === 'ArrowRight') {
-        setLightboxIdx((p) => (p + 1) % SHOWCASE_ITEMS.length)
+        setLightboxIdx((p) => (p + 1) % filtered.length)
       }
       if (e.key === 'ArrowLeft') {
-        setLightboxIdx((p) => (p - 1 + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length)
+        setLightboxIdx((p) => (p - 1 + filtered.length) % filtered.length)
       }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [lightboxIdx])
-
-  // Cursor-tracking border glow + subtle 3D hover tilt
-  const handleMove = (e) => {
-    const el = e.currentTarget
-    const rect = el.getBoundingClientRect()
-    const x = e.clientX - rect.left
-    const y = e.clientY - rect.top
-    el.style.setProperty('--mx', `${x}px`)
-    el.style.setProperty('--my', `${y}px`)
-    if (!reducedMotion) {
-      const rx = ((y / rect.height) - 0.5) * -5
-      const ry = ((x / rect.width) - 0.5) * 5
-      el.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg)`
-    }
-  }
-
-  const handleLeave = (e) => {
-    e.currentTarget.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg)'
-  }
+  }, [lightboxIdx, filtered.length])
 
   return (
     <section
       id="showcase"
-      className="relative z-10 w-full bg-[#121210] px-6 py-24 lg:px-12 lg:py-32"
+      className="relative z-10 w-full border-t border-[#2D2A24] bg-[#121210] px-6 py-24 lg:px-12 lg:py-28"
     >
       <div className="mx-auto max-w-[1380px]">
-        <div className="mb-14 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <p className="font-mono-label text-[11px] uppercase tracking-[0.22em] text-[#D4A24C]">
-              Showcase
-            </p>
-            <h2 className="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.75rem)] leading-[1] font-bold text-[#F5F5F7]">
-              From Wok to Slate
+            <h2 className="font-display text-[clamp(2.4rem,4.6vw,3.6rem)] leading-[0.98] font-semibold uppercase tracking-[0.03em] text-[#F5F3EF]">
+              Gallery
             </h2>
+            <p className="mt-3 max-w-[440px] text-[15px] leading-[1.65] text-[#C8C2B8]">
+              Dishes and corners from our Johnston dining room. Select any photo to view
+              it full size.
+            </p>
           </div>
-          <p className="max-w-[380px] text-[14px] leading-[1.65] text-[#9CA3AF]">
-            Real plates and quiet corners from our Johnston dining room. Select any
-            frame to inspect closely.
-          </p>
+
+          {/* Clean Category Filter Tabs */}
+          <div className="flex flex-wrap gap-6 border-b border-[#2D2A24]" role="tablist" aria-label="Gallery categories">
+            {TABS.map((tab) => {
+              const active = tab.id === activeTab
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setActiveTab(tab.id)
+                    setLightboxIdx(null)
+                  }}
+                  className={`relative pb-3 text-[14px] font-medium transition-colors cursor-pointer ${
+                    active ? 'text-[#EAA422]' : 'text-[#9A948B] hover:text-[#F5F3EF]'
+                  }`}
+                >
+                  {tab.label}
+                  {active && (
+                    <motion.span
+                      layoutId="gallery-tab-underline"
+                      transition={{ duration: reducedMotion ? 0 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#EAA422]"
+                    />
+                  )}
+                </button>
+              )
+            })}
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-12">
-          {SHOWCASE_ITEMS.map((item, idx) => (
-            <button
-              key={item.src}
-              type="button"
-              onClick={() => setLightboxIdx(idx)}
-              onMouseMove={handleMove}
-              onMouseLeave={handleLeave}
-              className={`bento-card bento-item group overflow-hidden rounded-[4px] text-left cursor-pointer ${item.span}`}
-            >
-              <div className={`relative w-full overflow-hidden ${item.aspect} min-h-[240px]`}>
-                <motion.img
-                  src={item.src}
-                  alt={item.title}
-                  loading="lazy"
-                  initial={reducedMotion ? { scale: 1 } : { scale: 1.06 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full w-full object-cover will-change-transform group-hover:scale-105"
-                />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={reducedMotion ? { opacity: 1 } : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.18 }}
+            className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"
+          >
+            {filtered.map((item, idx) => (
+              <button
+                key={item.src}
+                type="button"
+                onClick={() => setLightboxIdx(idx)}
+                className="group relative overflow-hidden rounded-sm bg-[#181714] text-left cursor-pointer"
+              >
+                <div className="aspect-[4/3] w-full overflow-hidden">
+                  <img
+                    src={item.src}
+                    alt={item.title}
+                    loading="lazy"
+                    className={`h-full w-full object-cover ${
+                      reducedMotion
+                        ? ''
+                        : 'transition-transform duration-500 ease-out group-hover:scale-105'
+                    }`}
+                  />
+                </div>
                 <div
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      'linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.48) 34%, rgba(0,0,0,0) 58%)',
+                      'linear-gradient(to top, rgba(12,12,10,0.86) 0%, rgba(12,12,10,0.35) 32%, rgba(12,12,10,0) 56%)',
                   }}
                 />
-                <motion.div
-                  initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute right-0 bottom-0 left-0 p-6"
-                >
-                  <span className="font-display text-[12px] font-medium uppercase tracking-[0.18em] text-[#D4A24C]">
-                    {item.meta}
-                  </span>
-                  <h3 className="mt-1 font-display text-[24px] font-semibold uppercase tracking-[0.03em] text-white">
+                <div className="absolute right-0 bottom-0 left-0 p-5">
+                  <span className="block text-[12px] text-[#E4C27D]">{item.label}</span>
+                  <h3 className="mt-0.5 font-display text-[21px] font-medium uppercase tracking-[0.025em] text-[#F5F3EF]">
                     {item.title}
                   </h3>
-                </motion.div>
-              </div>
-            </button>
-          ))}
-        </div>
+                </div>
+              </button>
+            ))}
+          </motion.div>
+        </AnimatePresence>
       </div>
 
-      {/* Minimal Lightbox */}
-      {lightboxIdx !== null && (
+      {/* Lightbox */}
+      {lightboxIdx !== null && filtered[lightboxIdx] && (
         <div
           onClick={() => setLightboxIdx(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F0F0D] p-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0C0C0A]/96 p-4 sm:p-8"
           role="dialog"
           aria-modal="true"
-          aria-label={SHOWCASE_ITEMS[lightboxIdx].title}
+          aria-label={filtered[lightboxIdx].title}
         >
           <button
             type="button"
             onClick={() => setLightboxIdx(null)}
             aria-label="Close image"
-            className="absolute top-6 right-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#2C2A25] bg-[#181815] text-[#F5F5F7] hover:border-[#1B75BC] cursor-pointer"
+            className="absolute top-5 right-5 flex h-11 w-11 items-center justify-center rounded-sm border border-[#2D2A24] bg-[#181714] text-[#F5F3EF] hover:border-[#EAA422] cursor-pointer"
           >
             <X size={20} />
           </button>
@@ -189,36 +226,41 @@ export default function BentoShowcase({ reducedMotion }) {
             type="button"
             onClick={(e) => {
               e.stopPropagation()
-              setLightboxIdx((p) => (p - 1 + SHOWCASE_ITEMS.length) % SHOWCASE_ITEMS.length)
+              setLightboxIdx((p) => (p - 1 + filtered.length) % filtered.length)
             }}
             aria-label="Previous image"
-            className="absolute left-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#2C2A25] bg-[#181815] text-[#F5F5F7] hover:border-[#1B75BC] cursor-pointer"
+            className="absolute left-4 sm:left-6 flex h-11 w-11 items-center justify-center rounded-sm border border-[#2D2A24] bg-[#181714] text-[#F5F3EF] hover:border-[#EAA422] cursor-pointer"
           >
             <ChevronLeft size={20} />
           </button>
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="flex max-h-[86vh] max-w-[960px] flex-col items-center gap-4"
+            className="flex max-h-[86vh] max-w-[960px] flex-col items-center gap-3"
           >
             <img
-              src={SHOWCASE_ITEMS[lightboxIdx].src}
-              alt={SHOWCASE_ITEMS[lightboxIdx].title}
-              className="max-h-[76vh] w-full rounded-xl border border-white/10 object-contain"
+              src={filtered[lightboxIdx].src}
+              alt={filtered[lightboxIdx].title}
+              className="max-h-[75vh] w-full rounded-sm object-contain"
             />
-            <p className="font-display text-[22px] font-semibold text-[#F5F5F7]">
-              {SHOWCASE_ITEMS[lightboxIdx].title}
-            </p>
+            <div className="flex w-full items-baseline justify-between gap-4 px-1">
+              <p className="font-display text-[20px] font-medium uppercase tracking-[0.03em] text-[#F5F3EF]">
+                {filtered[lightboxIdx].title}
+              </p>
+              <span className="text-[13px] text-[#9A948B] tabular-nums">
+                {lightboxIdx + 1} / {filtered.length}
+              </span>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation()
-              setLightboxIdx((p) => (p + 1) % SHOWCASE_ITEMS.length)
+              setLightboxIdx((p) => (p + 1) % filtered.length)
             }}
             aria-label="Next image"
-            className="absolute right-6 flex h-11 w-11 items-center justify-center rounded-full border border-[#2C2A25] bg-[#181815] text-[#F5F5F7] hover:border-[#1B75BC] cursor-pointer"
+            className="absolute right-4 sm:right-6 flex h-11 w-11 items-center justify-center rounded-sm border border-[#2D2A24] bg-[#181714] text-[#F5F3EF] hover:border-[#EAA422] cursor-pointer"
           >
             <ChevronRight size={20} />
           </button>

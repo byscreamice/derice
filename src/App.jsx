@@ -4,6 +4,7 @@ import HeroSection from './components/HeroSection.jsx'
 import PinnedWalkthrough from './components/PinnedWalkthrough.jsx'
 import MenuPreview from './components/MenuPreview.jsx'
 import BentoShowcase from './components/BentoShowcase.jsx'
+import VisitSection from './components/VisitSection.jsx'
 import Footer from './components/Footer.jsx'
 
 export default function App() {
@@ -18,13 +19,14 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen w-full bg-[#121210] text-[#F5F5F7]">
+    <div className="min-h-screen w-full bg-[#121210] text-[#F5F3EF]">
       <Navbar />
       <main>
         <HeroSection reducedMotion={reducedMotion} />
         <PinnedWalkthrough reducedMotion={reducedMotion} />
         <MenuPreview reducedMotion={reducedMotion} />
         <BentoShowcase reducedMotion={reducedMotion} />
+        <VisitSection reducedMotion={reducedMotion} />
       </main>
       <Footer />
     </div>
