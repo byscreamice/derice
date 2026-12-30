@@ -20,8 +20,14 @@ export default function App() {
 
   return (
     <div className="min-h-screen w-full bg-[#121210] text-[#F5F3EF]">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[4px] focus:bg-[#EAA422] focus:px-4 focus:py-2.5 focus:text-[14px] focus:font-semibold focus:text-[#121210]"
+      >
+        Skip to main content
+      </a>
       <Navbar />
-      <main>
+      <main id="main-content">
         <HeroSection reducedMotion={reducedMotion} />
         <PinnedWalkthrough reducedMotion={reducedMotion} />
         <MenuPreview reducedMotion={reducedMotion} />

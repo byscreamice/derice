@@ -20,7 +20,7 @@ export default function HeroSection({ reducedMotion }) {
     <section
       id="top"
       ref={sectionRef}
-      className="relative flex min-h-[88vh] w-full flex-col justify-end overflow-hidden bg-[#121210] pt-20"
+      className="relative flex min-h-[88vh] w-full flex-col justify-end overflow-hidden bg-[#121210] pt-[72px]"
     >
       {/* Full-bleed authentic Thai Red Curry photograph */}
       <motion.div
@@ -33,25 +33,24 @@ export default function HeroSection({ reducedMotion }) {
           alt=""
           className="h-full w-full scale-[1.03] object-cover object-center"
         />
-        {/* Crisp directional scrim keeps headline crisp while letting the food glow on the right */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(95deg, rgba(18,18,16,0.94) 0%, rgba(18,18,16,0.78) 42%, rgba(18,18,16,0.28) 76%, rgba(18,18,16,0.45) 100%)',
+              'linear-gradient(95deg, rgba(18,18,16,0.95) 0%, rgba(18,18,16,0.82) 44%, rgba(18,18,16,0.3) 76%, rgba(18,18,16,0.48) 100%)',
           }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(to top, rgba(18,18,16,1) 0%, rgba(18,18,16,0.4) 24%, rgba(18,18,16,0) 50%)',
+              'linear-gradient(to top, rgba(18,18,16,1) 0%, rgba(18,18,16,0.42) 24%, rgba(18,18,16,0) 52%)',
           }}
         />
       </motion.div>
 
       {/* Main Hero Content */}
-      <div className="relative z-10 mx-auto flex w-full max-w-[1380px] flex-1 items-center px-6 py-20 lg:px-12 lg:py-28">
+      <div className="site-container relative z-10 flex flex-1 items-center py-20 lg:py-28">
         <div className="max-w-[600px]">
           <motion.h1
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
@@ -75,7 +74,7 @@ export default function HeroSection({ reducedMotion }) {
             initial={reducedMotion ? { opacity: 1 } : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.14, ease: EASE }}
-            className="mt-6 max-w-[460px] text-[16px] leading-[1.68] text-[#DDD8CF]"
+            className="mt-6 max-w-[46ch] text-[16px] leading-[1.68] text-[#DDD8CF]"
           >
             Fresh Thai curries, wok-fired noodles, and hand-pressed sushi prepared to
             order in Johnston, Iowa. Stop in for lunch, dinner, or strong brewed Thai
@@ -92,15 +91,15 @@ export default function HeroSection({ reducedMotion }) {
               href={TOAST_MENU_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-[50px] items-center gap-2 rounded-sm bg-[#1B75BC] px-7 font-display text-[15px] font-medium uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#15629E]"
+              className="inline-flex h-12 items-center gap-2 rounded-[4px] bg-[#1B75BC] px-7 font-display text-[15px] font-medium uppercase tracking-[0.09em] text-white transition-colors hover:bg-[#15629E]"
             >
               <span>Order Online</span>
-              <ArrowUpRight size={17} strokeWidth={2} />
+              <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
             </a>
 
             <a
               href="#menu-preview"
-              className="inline-flex h-[50px] items-center rounded-sm border border-white/50 bg-[#121210]/60 px-7 text-[14px] font-medium text-[#F5F3EF] transition-colors hover:border-[#F5F3EF] hover:bg-[#F5F3EF] hover:text-[#121210]"
+              className="inline-flex h-12 items-center rounded-[4px] border border-white/50 bg-[#121210]/60 px-7 text-[14px] font-medium text-[#F5F3EF] transition-colors hover:border-[#F5F3EF] hover:bg-[#F5F3EF] hover:text-[#121210]"
             >
               Explore Menu
             </a>
@@ -109,11 +108,16 @@ export default function HeroSection({ reducedMotion }) {
       </div>
 
       {/* Quiet Bottom Information Strip */}
-      <div className="relative z-10 w-full border-t border-white/15 bg-[#121210]/90">
-        <div className="mx-auto grid max-w-[1380px] grid-cols-1 divide-y divide-white/10 px-6 text-[14px] sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:px-12">
+      <div className="relative z-10 w-full border-t border-white/15 bg-[#121210]/95">
+        <div className="site-container grid grid-cols-1 divide-y divide-white/10 text-[14px] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
           <div className="py-4 sm:pr-6">
-            <span className="block text-[12px] text-[#9A948B]">
-              {status ? `Today (${status.day})` : 'Lunch & Dinner'}
+            <span className="flex items-center gap-2 text-[12px] text-[#9E988E]">
+              <span>{status ? `Today (${status.day})` : 'Lunch & Dinner'}</span>
+              {status && (
+                <span className={status.open ? 'text-[#A8DFB0]' : 'text-[#C8C2B8]'}>
+                  {status.label}
+                </span>
+              )}
             </span>
             <span className="mt-0.5 block font-medium text-[#F5F3EF] tabular-nums">
               {status ? status.todayHours : 'Open Tue–Sun, Mon–Thu 11 AM–9 PM'}
@@ -121,17 +125,20 @@ export default function HeroSection({ reducedMotion }) {
           </div>
 
           <div className="py-4 sm:px-6">
-            <span className="block text-[12px] text-[#9A948B]">Location</span>
-            <a href="#visit" className="mt-0.5 block font-medium text-[#F5F3EF] hover:text-[#EAA422]">
+            <span className="block text-[12px] text-[#9E988E]">Location</span>
+            <a
+              href="#visit"
+              className="mt-0.5 block font-medium text-[#F5F3EF] transition-colors hover:text-[#EAA422]"
+            >
               8460 Birchwood Ct, Suite #100, Johnston
             </a>
           </div>
 
           <div className="py-4 sm:pl-6">
-            <span className="block text-[12px] text-[#9A948B]">Phone</span>
+            <span className="block text-[12px] text-[#9E988E]">Phone</span>
             <a
               href="tel:+1-515-635-0682"
-              className="mt-0.5 block font-medium text-[#92BADC] tabular-nums hover:text-[#F5F3EF]"
+              className="mt-0.5 block font-medium text-[#92BADC] tabular-nums transition-colors hover:text-[#F5F3EF]"
             >
               515-635-0682
             </a>

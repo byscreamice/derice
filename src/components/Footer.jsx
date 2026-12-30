@@ -3,8 +3,8 @@ import { TOAST_MENU_URL } from '../data/toastMenu.js'
 
 export default function Footer() {
   return (
-    <footer className="relative z-10 w-full border-t-4 border-[#1B75BC] bg-[#5C310C] px-6 py-14 lg:px-12">
-      <div className="mx-auto max-w-[1380px]">
+    <footer className="relative z-10 w-full border-t-[3px] border-[#1B75BC] bg-[#5C310C] py-14">
+      <div className="site-container">
         <div className="flex flex-col items-start justify-between gap-8 pb-10 md:flex-row md:items-center">
           <div className="flex items-center gap-3.5">
             <img
@@ -24,26 +24,26 @@ export default function Footer() {
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-[14px] text-[#F5EAE0]">
-            <a href="#story" className="hover:text-[#EAA422]">
+            <a href="#story" className="transition-colors hover:text-[#EAA422]">
               Our Story
             </a>
-            <a href="#menu-preview" className="hover:text-[#EAA422]">
+            <a href="#menu-preview" className="transition-colors hover:text-[#EAA422]">
               Menu
             </a>
-            <a href="#showcase" className="hover:text-[#EAA422]">
+            <a href="#showcase" className="transition-colors hover:text-[#EAA422]">
               Gallery
             </a>
-            <a href="#visit" className="hover:text-[#EAA422]">
+            <a href="#visit" className="transition-colors hover:text-[#EAA422]">
               Hours
             </a>
             <a
               href={TOAST_MENU_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center gap-2 rounded-sm bg-[#1B75BC] px-5 font-display text-[14px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#15629E]"
+              className="inline-flex h-11 items-center gap-2 rounded-[4px] bg-[#1B75BC] px-5 font-display text-[14px] font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#15629E]"
             >
               <span>Order Online</span>
-              <ArrowUpRight size={15} />
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
           </div>
         </div>

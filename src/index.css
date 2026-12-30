@@ -5,7 +5,11 @@
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --color-obsidian: #121210;
   --color-surface: #181714;
-  --color-rule: #2D2A24;
+  --color-elevated: #201E1A;
+  --color-rule: #2C2923;
+  --color-rule-strong: #3E3A32;
+  --color-ink-secondary: #C8C2B8;
+  --color-ink-muted: #9E988E;
   --color-cobalt: #1B75BC;
   --color-cobalt-dark: #15629E;
   --color-gold: #EAA422;
@@ -19,6 +23,7 @@
     background-color: #121210;
     color: #F5F3EF;
     font-family: var(--font-sans);
+    scroll-padding-top: 88px;
     overflow-x: clip;
   }
 
@@ -32,9 +37,29 @@
     font-family: var(--font-display);
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
   :focus-visible {
     outline: 2px solid #EAA422;
     outline-offset: 2px;
+  }
+}
+
+.site-container {
+  margin-left: auto;
+  margin-right: auto;
+  width: 100%;
+  max-width: 1280px;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+  .site-container {
+    padding-left: 3rem;
+    padding-right: 3rem;
   }
 }
 

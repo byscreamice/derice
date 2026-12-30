@@ -1,12 +1,12 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X } from 'lucide-react'
 import { TOAST_MENU_URL } from '../data/toastMenu.js'
 
 const NAV_LINKS = [
-  { href: '#story', label: 'Our Story' },
-  { href: '#menu-preview', label: 'Menu' },
-  { href: '#showcase', label: 'Gallery' },
-  { href: '#visit', label: 'Hours & Contact' },
+  { href: '#story', id: 'story', label: 'Our Story' },
+  { href: '#menu-preview', id: 'menu-preview', label: 'Menu' },
+  { href: '#showcase', id: 'showcase', label: 'Gallery' },
+  { href: '#visit', id: 'visit', label: 'Hours & Contact' },
 ]
 
 /**
@@ -50,7 +50,9 @@ export function getDeRiceOpenStatus() {
 export default function Navbar() {
   const [compact, setCompact] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [activeId, setActiveId] = useState('')
   const [status, setStatus] = useState(getDeRiceOpenStatus)
+  const toggleBtnRef = useRef(null)
 
   useEffect(() => {
     const onScroll = () => setCompact(window.scrollY > 80)
@@ -62,22 +64,52 @@ export default function Navbar() {
     }
   }, [])
 
+  useEffect(() => {
+    const sectionIds = NAV_LINKS.map((l) => l.id)
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean)
+
+    if (!elements.length || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting)
+        if (visible) {
+          setActiveId(visible.target.id)
+        }
+      },
+      { rootMargin: '-35% 0px -55% 0px' }
+    )
+
+    elements.forEach((el) => observer.observe(el))
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (!mobileOpen) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false)
+        toggleBtnRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [mobileOpen])
+
   return (
     <header
-      className={`fixed top-0 right-0 left-0 z-40 border-b transition-colors duration-200 ${
-        compact || mobileOpen
-          ? 'border-[#2D2A24] bg-[#121210]'
-          : 'border-white/10 bg-[#121210]/95'
-      }`}
+      className={`fixed top-0 right-0 left-0 z-40 border-b border-[#2C2923] bg-[#121210] transition-colors duration-200`}
     >
       <div
-        className={`mx-auto flex max-w-[1380px] items-center justify-between px-6 transition-all duration-200 lg:px-12 ${
-          compact ? 'h-16' : 'h-20'
+        className={`site-container flex items-center justify-between transition-all duration-200 ${
+          compact ? 'h-16' : 'h-[72px]'
         }`}
       >
         <a
           href="#top"
-          className="flex items-center gap-3 transition-opacity hover:opacity-85"
+          className="flex items-center gap-3 rounded-[4px] transition-opacity hover:opacity-85"
           aria-label="De Rice Thai and Japanese Cuisine home"
         >
           <img
@@ -92,24 +124,36 @@ export default function Navbar() {
         </a>
 
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className="text-[14px] font-medium text-[#C8C2B8] transition-colors hover:text-[#F5F3EF]"
-            >
-              {link.label}
-            </a>
-          ))}
+          {NAV_LINKS.map((link) => {
+            const isActive = activeId === link.id
+            return (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={isActive ? 'location' : undefined}
+                className={`relative py-2 text-[14px] font-medium transition-colors ${
+                  isActive ? 'text-[#EAA422]' : 'text-[#C8C2B8] hover:text-[#F5F3EF]'
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute right-0 bottom-0 left-0 h-[2px] bg-[#EAA422]"
+                  />
+                )}
+              </a>
+            )
+          })}
         </nav>
 
         <div className="flex items-center gap-3">
           {compact && status && (
             <span
-              className={`hidden items-center rounded-sm border px-2.5 py-1 text-[12px] font-medium sm:inline-flex ${
+              className={`hidden items-center rounded-[4px] border px-2.5 py-1 text-[12px] font-medium sm:inline-flex ${
                 status.open
                   ? 'border-[#2F5D34] bg-[#162619] text-[#A8DFB0]'
-                  : 'border-[#3A352E] bg-[#1C1A17] text-[#C8C2B8]'
+                  : 'border-[#3E3A32] bg-[#181714] text-[#C8C2B8]'
               }`}
             >
               {status.label}
@@ -120,21 +164,23 @@ export default function Navbar() {
             href={TOAST_MENU_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex items-center justify-center rounded-sm bg-[#1B75BC] font-display font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#15629E] ${
-              compact ? 'h-9 px-4 text-[13px]' : 'h-10 px-5 text-[14px]'
+            className={`inline-flex items-center justify-center rounded-[4px] bg-[#1B75BC] font-display font-medium uppercase tracking-[0.08em] text-white transition-colors hover:bg-[#15629E] ${
+              compact ? 'h-10 px-4 text-[13px]' : 'h-11 px-5 text-[14px]'
             }`}
           >
             Order Online
           </a>
 
           <button
+            ref={toggleBtnRef}
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-[#2D2A24] text-[#F5F3EF] transition-colors hover:border-[#EAA422] md:hidden cursor-pointer"
+            aria-controls="mobile-nav"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-[4px] border border-[#3E3A32] text-[#F5F3EF] transition-colors hover:border-[#EAA422] md:hidden cursor-pointer"
           >
-            {mobileOpen ? <X size={18} /> : <Menu size={18} />}
+            {mobileOpen ? <X size={18} aria-hidden="true" /> : <Menu size={18} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -142,23 +188,28 @@ export default function Navbar() {
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <nav
+          id="mobile-nav"
           aria-label="Mobile navigation"
-          className="border-t border-[#2D2A24] bg-[#121210] px-6 py-4 md:hidden"
+          className="border-t border-[#2C2923] bg-[#121210] md:hidden"
         >
-          <div className="flex flex-col">
+          <div className="site-container flex flex-col py-3">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="border-b border-[#22201B] py-3.5 text-[15px] font-medium text-[#F5F3EF] transition-colors hover:text-[#EAA422] last:border-b-0"
+                className={`flex min-h-[44px] items-center border-b border-[#22201B] text-[15px] font-medium transition-colors last:border-b-0 ${
+                  activeId === link.id
+                    ? 'text-[#EAA422]'
+                    : 'text-[#F5F3EF] hover:text-[#EAA422]'
+                }`}
               >
                 {link.label}
               </a>
             ))}
             <a
               href="tel:+1-515-635-0682"
-              className="mt-3 text-[14px] font-medium text-[#92BADC]"
+              className="flex min-h-[44px] items-center text-[14px] font-medium text-[#92BADC] tabular-nums hover:text-[#F5F3EF]"
             >
               Call 515-635-0682
             </a>
